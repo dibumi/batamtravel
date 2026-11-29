@@ -6,7 +6,7 @@ import OrderTimeline from '../../components/OrderTimeline.vue'
 import type { OrderStatus } from '../../data/mock'
 import { formatDate, formatTime, rupiah } from '../../lib/format'
 import { useStore } from '../../lib/store'
-import { ArrowLeft, CalendarDays, ListFilter, MapPin, Users } from 'lucide-vue-next'
+import { ArrowLeft, CalendarDays, ListFilter, Mail, MapPin, Phone, UserRound, Users } from 'lucide-vue-next'
 
 const route = useRoute()
 const { state, setOrderStatus } = useStore()
@@ -38,6 +38,26 @@ const statusOptions: { value: OrderStatus; label: string }[] = [
 
     <div class="grid gap-6 lg:grid-cols-[1fr_320px]">
       <div class="space-y-6">
+        <section class="rounded-[12px] bg-white p-4">
+          <h2 class="flex items-center gap-2 text-[20px]/[1.2] font-semibold tracking-[-0.009em] text-hof">
+            <UserRound class="h-4 w-4" /> Data pemesan
+          </h2>
+          <dl class="mt-3 grid gap-3 text-[14px] sm:grid-cols-3">
+            <div>
+              <dt class="flex items-center gap-1.5 text-[12px] text-foggy"><UserRound class="h-3.5 w-3.5" />Nama lengkap</dt>
+              <dd class="mt-0.5 font-medium text-hof">{{ order.customerName || '—' }}</dd>
+            </div>
+            <div>
+              <dt class="flex items-center gap-1.5 text-[12px] text-foggy"><Mail class="h-3.5 w-3.5" />Email</dt>
+              <dd class="mt-0.5 break-all font-medium text-hof">{{ order.customerEmail || '—' }}</dd>
+            </div>
+            <div>
+              <dt class="flex items-center gap-1.5 text-[12px] text-foggy"><Phone class="h-3.5 w-3.5" />Nomor telepon</dt>
+              <dd class="mt-0.5 font-medium text-hof">{{ order.customerPhone || '—' }}</dd>
+            </div>
+          </dl>
+        </section>
+
         <section class="rounded-[12px] bg-white p-4">
           <h2 class="flex items-center gap-2 text-[20px]/[1.2] font-semibold tracking-[-0.009em] text-hof">
             <Users class="h-4 w-4" /> Penumpang ({{ order.passengers.length }})

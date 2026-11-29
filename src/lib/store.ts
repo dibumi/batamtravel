@@ -91,7 +91,7 @@ export const useStore = () => {
 
   const placeOrder = () => {
     if (!state.cart) return null
-    const { trip, passengers, saveToAccount } = state.cart
+    const { trip, passengers, saveToAccount, customerName, customerEmail, customerPhone } = state.cart
     const order: Order = {
       id: `BT-2026-${String(state.orders.length + 1).padStart(4, '0')}`,
       tripId: trip.id,
@@ -100,6 +100,9 @@ export const useStore = () => {
       route: `${trip.from} → ${trip.to}`,
       departure: trip.departure,
       total: trip.price * passengers.length,
+      customerName,
+      customerEmail,
+      customerPhone,
       status: 'menunggu-pembayaran',
       statusHistory: [{ status: 'menunggu-pembayaran', at: new Date().toISOString(), actor: 'Sistem' }],
       createdAt: new Date().toISOString(),

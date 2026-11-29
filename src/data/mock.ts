@@ -42,6 +42,9 @@ export interface Order {
   route: string
   departure: string
   total: number
+  customerName: string
+  customerEmail: string
+  customerPhone: string
   status: OrderStatus
   statusHistory: { status: OrderStatus; at: string; actor: string }[]
   passengers: Passenger[]
@@ -306,6 +309,9 @@ export const initialOrders: Order[] = Array.from({ length: 64 }, (_, i) => {
     route: `${trip.from} → ${trip.to}`,
     departure: trip.departure,
     total: trip.price * passengerCount,
+    customerName: people[i % people.length].name,
+    customerEmail: `${people[i % people.length].name.toLowerCase().replace(/[^a-z]+/g, '.')}@${i % 3 === 0 ? 'gmail.com' : i % 3 === 1 ? 'yahoo.com' : 'outlook.com'}`,
+    customerPhone: `08${String(1200000000 + i * 137).slice(0, 10)}`,
     status,
     statusHistory: historyStatuses.map((historyStatus, index) => ({
       status: historyStatus,
