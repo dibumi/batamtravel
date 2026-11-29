@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+/* Design system Batam Travel — light mode only. Tokens per DESIGN.md. */
+@theme {
+  --font-sans: 'Airbnb Cereal VF', Circular, Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+
+  --color-rausch: #ff385c;
+  --color-rausch-600: #e00b41;
+  --color-hof: #222222;
+  --color-foggy: #6a6a6a;
+  --color-grey-500: #c1c1c1;
+  --color-bebe: #ebebeb;
+  --color-deco: #dddddd;
+  --color-faint: #f7f7f7;
+
+  --text-caption: 11px;
+  --text-ui: 16px;
+  --text-subheading: 20px;
+  --text-heading-sm: 22px;
+  --text-heading: 28px;
+
+  --shadow-subtle: 0 0 0 1px rgba(0, 0, 0, 0.02), 0 2px 6px 0 rgba(0, 0, 0, 0.04),
+    0 4px 8px 0 rgba(0, 0, 0, 0.1);
+  --shadow-overlay: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+/* Aliases kept so page markup reads semantically while using the DESIGN.md palette. */
+@theme {
+  --color-brand: #222222;
+  --color-brand-dark: #222222;
+  --color-brand-soft: #f7f7f7;
+  --color-ink: #222222;
+  --color-muted: #6a6a6a;
+  --color-line: #ebebeb;
+  --color-surface: #f7f7f7;
+  --color-success: #222222;
+  --color-warning: #e00b41;
+  --color-danger: #222222;
+}
+
+@layer base {
+  /* Force light mode even when the OS prefers dark. */
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-faint font-sans text-[14px]/[1.43] text-hof antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-hof;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[14px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  /* Primary action is inverse (Hof), never Rausch. */
+  .btn-primary {
+    @apply bg-hof text-white hover:bg-black;
+  }
+  .btn-secondary {
+    @apply border border-hof bg-transparent text-hof hover:bg-faint;
+  }
+  .btn-ghost {
+    @apply text-foggy hover:bg-faint hover:text-hof;
+  }
+  .btn-danger {
+    @apply text-foggy hover:bg-faint hover:text-hof;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-[13px];
+  }
+  .btn-lg {
+    @apply px-6 py-3 text-[16px];
+  }
+  .btn-block {
+    @apply w-full;
+  }
+
+  /* Flat surfaces: separation comes from canvas vs card, not borders or shadow. */
+  .card {
+    @apply rounded-[12px] bg-white;
+  }
+  .card-pad {
+    @apply p-3 sm:p-4;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[12px] font-medium text-foggy;
+  }
+  .input {
+    @apply w-full rounded-[8px] border border-bebe bg-white px-3.5 py-2.5 text-[14px] text-hof placeholder:text-grey-500 focus:border-hof focus:outline-none;
+  }
+  .input-error {
+    @apply border-rausch;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full bg-faint px-3 py-1 text-[12px] font-medium text-foggy;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-faint px-2.5 py-1 text-[12px] font-semibold text-hof;
+  }
+
+  .table-base {
+    @apply w-full text-left text-[14px];
+  }
+  .table-base thead th {
+    @apply border-b border-bebe px-4 py-3 text-[12px] font-medium text-foggy;
+  }
+  .table-base tbody td {
+    @apply border-b border-bebe px-4 py-3.5 align-middle;
+  }
+  .table-base tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  /* Last column stays visible while the rest scrolls horizontally. */
+  .table-pinned-last thead th:last-child,
+  .table-pinned-last tbody td:last-child {
+    @apply sticky right-0 border-l border-bebe bg-white;
+  }
+
+  .nav-link {
+    @apply rounded-full px-3 py-2 text-[14px] font-medium text-foggy transition-colors hover:bg-faint hover:text-hof;
+  }
+  .nav-link-active {
+    @apply bg-faint text-hof;
+  }
+
+  .section-title {
+    @apply text-[22px]/[1.18] font-medium tracking-[-0.02em] text-hof;
+  }
+  .muted {
+    @apply text-[14px] text-foggy;
+  }
+}
