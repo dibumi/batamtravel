@@ -3,10 +3,12 @@ import {
   customers as seedCustomers,
   initialOrders,
   initialPassengers,
+  paymentGateways as seedPaymentGateways,
   trips as seedTrips,
   type Customer,
   type Order,
   type Passenger,
+  type PaymentGateway,
   type Trip,
 } from '../data/mock'
 
@@ -28,6 +30,7 @@ interface State {
   passengers: Passenger[]
   trips: Trip[]
   customers: Customer[]
+  paymentGateways: PaymentGateway[]
   cart: {
     trip: Trip
     passengerCount: number
@@ -48,6 +51,7 @@ const state = reactive<State>({
   passengers: structuredClone(initialPassengers),
   trips: structuredClone(seedTrips),
   customers: structuredClone(seedCustomers),
+  paymentGateways: structuredClone(seedPaymentGateways),
   cart: null,
   paymentMethod: 'va',
   lastOrderId: null,
@@ -100,6 +104,7 @@ export const useStore = () => {
       route: `${trip.from} → ${trip.to}`,
       departure: trip.departure,
       total: trip.price * passengers.length,
+      customerId: state.customers.find((c) => c.email === customerEmail)?.id ?? '',
       customerName,
       customerEmail,
       customerPhone,
@@ -154,6 +159,21 @@ export const useStore = () => {
     state.customers = state.customers.filter((c) => c.id !== id)
   }
 
+  const upsertPaymentGateway = (gateway: PaymentGateway) => {
+    const index = state.paymentGateways.findIndex((g) => g.id === gateway.id)
+    if (index >= 0) state.paymentGateways[index] = gateway
+    else state.paymentGateways.push(gateway)
+  }
+
+  const removePaymentGateway = (id: string) => {
+    state.paymentGateways = state.paymentGateways.filter((g) => g.id !== id)
+  }
+
+  const togglePaymentGateway = (id: string) => {
+    const gateway = state.paymentGateways.find((g) => g.id === id)
+    if (gateway) gateway.active = !gateway.active
+  }
+
   const isFavorite = (tripId: string) => state.favorites.includes(tripId)
 
   const toggleFavorite = (tripId: string) => {
@@ -176,6 +196,9 @@ export const useStore = () => {
     removeTrip,
     upsertCustomer,
     removeCustomer,
+    upsertPaymentGateway,
+    removePaymentGateway,
+    togglePaymentGateway,
     isFavorite,
     toggleFavorite,
     upsertPassenger,

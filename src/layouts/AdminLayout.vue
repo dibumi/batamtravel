@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import AppHeader from '../components/AppHeader.vue'
-import { ClipboardList, LayoutDashboard, Ticket, Users } from 'lucide-vue-next'
+import { ClipboardList, CreditCard, LayoutDashboard, Ticket, Users } from 'lucide-vue-next'
 
 const links = [
   { name: 'admin-home', label: 'Ringkasan', icon: LayoutDashboard },
   { name: 'admin-orders', label: 'Pesanan', icon: ClipboardList },
   { name: 'admin-trips', label: 'Tiket & jadwal', icon: Ticket },
   { name: 'admin-customers', label: 'Pelanggan', icon: Users },
+  { name: 'admin-payments', label: 'Payment gateway', icon: CreditCard },
 ]
 </script>
 

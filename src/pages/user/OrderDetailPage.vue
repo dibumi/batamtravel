@@ -121,7 +121,7 @@ const payMethod = computed(() => {
                 </span>
                 <div>
                   <p class="text-[14px] font-medium text-hof">{{ p.name }}</p>
-                  <p class="text-[12px] text-foggy capitalize">{{ p.type }} · Lahir {{ p.birthDate ? formatDate(p.birthDate) : '—' }}</p>
+                  <p class="text-[12px] text-foggy">Lahir {{ p.birthDate ? formatDate(p.birthDate) : '—' }}</p>
                 </div>
               </div>
               <span class="text-[12px] text-foggy">NIK •••• {{ p.idNumber.slice(-4) }}</span>

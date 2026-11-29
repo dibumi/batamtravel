@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import type { Passenger } from '../../data/mock'
 import { formatDate, rupiah } from '../../lib/format'
 import { useStore } from '../../lib/store'
 import { CalendarDays, CreditCard, IdCard, Mail, Phone, UserRound } from 'lucide-vue-next'
@@ -21,7 +20,7 @@ const initializeSlots = () => {
   if (!cart) return
   cart.saveToAccount = false
   cart.passengers = Array.from({ length: cart.passengerCount }, (_, i) => cart.passengers[i] ?? {
-    id: `DRAFT-${i + 1}`, name: '', idNumber: '', birthDate: '', type: 'dewasa' as Passenger['type'],
+    id: `DRAFT-${i + 1}`, name: '', idNumber: '', birthDate: '',
   })
   selectedSaved.value = cart.passengers.map((p) => state.passengers.find((saved) => saved.idNumber === p.idNumber)?.id ?? null)
 }
@@ -31,7 +30,7 @@ const selectSaved = (index: number, id: string) => {
   selectedSaved.value[index] = id || null
   const saved = state.passengers.find((p) => p.id === id)
   if (saved && cart) cart.passengers[index] = { ...saved }
-  else if (cart) cart.passengers[index] = { id: `DRAFT-${index + 1}`, name: '', idNumber: '', birthDate: '', type: 'dewasa' }
+  else if (cart) cart.passengers[index] = { id: `DRAFT-${index + 1}`, name: '', idNumber: '', birthDate: '' }
   error.value = ''
 }
 
@@ -110,7 +109,6 @@ const submit = () => {
                   <div><label class="label" :for="`pname-${index}`">Nama lengkap</label><div class="relative"><UserRound class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foggy" /><input :id="`pname-${index}`" v-model="p.name" class="input !pl-10" /></div></div>
                   <div><label class="label" :for="`pid-${index}`">Nomor identitas</label><div class="relative"><IdCard class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foggy" /><input :id="`pid-${index}`" v-model="p.idNumber" class="input !pl-10" /></div></div>
                   <div><label class="label" :for="`pbirth-${index}`">Tanggal lahir</label><div class="relative"><CalendarDays class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foggy" /><input :id="`pbirth-${index}`" v-model="p.birthDate" type="date" class="input !pl-10" /></div></div>
-                  <div><label class="label" :for="`ptype-${index}`">Kategori</label><select :id="`ptype-${index}`" v-model="p.type" class="input"><option value="dewasa">Dewasa</option><option value="anak">Anak</option></select></div>
                 </div>
               </article>
             </div>

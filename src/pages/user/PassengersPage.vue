@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import type { Passenger } from '../../data/mock'
+import { formatDate } from '../../lib/format'
 import { useStore } from '../../lib/store'
 import ConfirmModal from '../../components/ConfirmModal.vue'
-import { CalendarDays, IdCard, ListFilter, Pencil, Plus, Trash2, UserRound, Users, X } from 'lucide-vue-next'
+import { CalendarDays, IdCard, Pencil, Plus, Trash2, UserRound, Users, X } from 'lucide-vue-next'
 
 const { state, upsertPassenger, removePassenger } = useStore()
 
-const draft = reactive<Passenger>({ id: '', name: '', idNumber: '', birthDate: '', type: 'dewasa' })
+const draft = reactive<Passenger>({ id: '', name: '', idNumber: '', birthDate: '' })
 const error = ref('')
 const formOpen = ref(false)
 const pendingDelete = ref<Passenger | null>(null)
@@ -17,7 +18,7 @@ const deletePassenger = () => {
   pendingDelete.value = null
 }
 
-const resetDraft = () => Object.assign(draft, { id: '', name: '', idNumber: '', birthDate: '', type: 'dewasa' })
+const resetDraft = () => Object.assign(draft, { id: '', name: '', idNumber: '', birthDate: '' })
 const openAdd = () => {
   resetDraft()
   error.value = ''
@@ -66,7 +67,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
           <li v-for="p in state.passengers" :key="p.id" class="flex flex-wrap items-center justify-between gap-3 px-4 py-4">
             <div>
               <p class="flex items-center gap-2 text-[14px] font-medium text-hof"><Users class="h-4 w-4 text-foggy" />{{ p.name }}</p>
-              <p class="text-[12px] text-foggy">{{ p.type }} · {{ p.birthDate || '—' }} · {{ p.idNumber }}</p>
+              <p class="text-[12px] text-foggy">{{ p.birthDate ? formatDate(p.birthDate) : '—' }} · {{ p.idNumber }}</p>
             </div>
             <div class="flex gap-2">
               <button class="btn btn-secondary btn-sm" type="button" @click="edit(p)">
@@ -107,13 +108,6 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
             <div>
               <label class="label" for="b">Tanggal lahir</label>
               <div class="relative"><CalendarDays class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foggy" /><input id="b" v-model="draft.birthDate" type="date" class="input !pl-10" /></div>
-            </div>
-            <div>
-              <label class="label" for="t">Kategori</label>
-              <div class="relative"><ListFilter class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foggy" /><select id="t" v-model="draft.type" class="input !pl-10">
-                <option value="dewasa">Dewasa</option>
-                <option value="anak">Anak</option>
-              </select></div>
             </div>
             <p v-if="error" class="text-[12px] font-medium text-rausch">{{ error }}</p>
             <div class="flex justify-end gap-2 border-t border-bebe pt-4">

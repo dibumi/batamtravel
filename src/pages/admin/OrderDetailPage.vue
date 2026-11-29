@@ -66,7 +66,7 @@ const statusOptions: { value: OrderStatus; label: string }[] = [
             <li v-for="p in order.passengers" :key="p.id" class="flex items-center justify-between gap-3 py-3 text-[14px]">
               <div>
                 <p class="font-medium text-hof">{{ p.name }}</p>
-                <p class="text-[12px] text-foggy">{{ p.type }} · {{ p.birthDate || '—' }}</p>
+                <p class="text-[12px] text-foggy">{{ p.birthDate ? formatDate(p.birthDate) : '—' }}</p>
               </div>
               <span class="text-foggy">{{ p.idNumber }}</span>
             </li>

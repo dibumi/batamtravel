@@ -31,7 +31,6 @@ export interface Passenger {
   name: string
   idNumber: string
   birthDate: string
-  type: 'dewasa' | 'anak'
 }
 
 export interface Order {
@@ -42,6 +41,7 @@ export interface Order {
   route: string
   departure: string
   total: number
+  customerId: string
   customerName: string
   customerEmail: string
   customerPhone: string
@@ -55,9 +55,45 @@ export interface Customer {
   id: string
   name: string
   email: string
+  password?: string
   orders: number
   joined: string
 }
+
+export interface PaymentGateway {
+  id: string
+  provider: string
+  adapter: string
+  channel: string
+  feeAmount: number
+  feePercent: number
+  mode: 'sandbox' | 'production'
+  active: boolean
+  apiKey: string
+}
+
+export interface PaymentProviderOption {
+  provider: string
+  adapters: string[]
+}
+
+export const paymentProviderOptions: PaymentProviderOption[] = [
+  { provider: 'Midtrans', adapters: ['midtrans-snap', 'midtrans-core'] },
+  { provider: 'Xendit', adapters: ['xendit-invoice', 'xendit-callback'] },
+  { provider: 'DOKU', adapters: ['doku-jokul'] },
+  { provider: 'Duitku', adapters: ['duitku-pop'] },
+  { provider: 'Tripay', adapters: ['tripay-closed'] },
+  { provider: 'Manual', adapters: ['manual-transfer'] },
+]
+
+export const paymentChannels = [
+  'Virtual Account',
+  'QRIS',
+  'Kartu kredit/debit',
+  'E-wallet',
+  'Gerai retail',
+  'Transfer manual',
+]
 
 const photoIds = [
   '1525625293386-3f8f99389edd',
@@ -266,64 +302,15 @@ export const trips: Trip[] = [
 ]
 
 const people: Passenger[] = [
-  { id: 'PSG-001', name: 'Rudi Hartono', idNumber: '2171012345670001', birthDate: '1994-04-12', type: 'dewasa' },
-  { id: 'PSG-002', name: 'Siti Aminah', idNumber: '2171019876540002', birthDate: '1996-09-02', type: 'dewasa' },
-  { id: 'PSG-003', name: 'Nadia Putri', idNumber: '2171014567890003', birthDate: '2016-01-20', type: 'anak' },
-  { id: 'PSG-004', name: 'Bagus Pratama', idNumber: '2171011122330004', birthDate: '1988-06-17', type: 'dewasa' },
-  { id: 'PSG-005', name: 'Lina Marlina', idNumber: '2171012233440005', birthDate: '1991-12-05', type: 'dewasa' },
-  { id: 'PSG-006', name: 'Andi Wijaya', idNumber: '2171013344550006', birthDate: '1985-03-28', type: 'dewasa' },
-  { id: 'PSG-007', name: 'Maya Sari', idNumber: '2171014455660007', birthDate: '1999-08-14', type: 'dewasa' },
-  { id: 'PSG-008', name: 'Fajar Nugroho', idNumber: '2171015566770008', birthDate: '1992-02-11', type: 'dewasa' },
+  { id: 'PSG-001', name: 'Rudi Hartono', idNumber: '2171012345670001', birthDate: '1994-04-12' },
+  { id: 'PSG-002', name: 'Siti Aminah', idNumber: '2171019876540002', birthDate: '1996-09-02' },
+  { id: 'PSG-003', name: 'Nadia Putri', idNumber: '2171014567890003', birthDate: '2016-01-20' },
+  { id: 'PSG-004', name: 'Bagus Pratama', idNumber: '2171011122330004', birthDate: '1988-06-17' },
+  { id: 'PSG-005', name: 'Lina Marlina', idNumber: '2171012233440005', birthDate: '1991-12-05' },
+  { id: 'PSG-006', name: 'Andi Wijaya', idNumber: '2171013344550006', birthDate: '1985-03-28' },
+  { id: 'PSG-007', name: 'Maya Sari', idNumber: '2171014455660007', birthDate: '1999-08-14' },
+  { id: 'PSG-008', name: 'Fajar Nugroho', idNumber: '2171015566770008', birthDate: '1992-02-11' },
 ]
-
-const statusPattern: OrderStatus[] = [
-  'menunggu-pembayaran',
-  'dibayar',
-  'dikonfirmasi',
-  'selesai',
-  'selesai',
-  'selesai',
-  'dibatalkan',
-  'kedaluwarsa',
-]
-
-export const initialOrders: Order[] = Array.from({ length: 64 }, (_, i) => {
-  const trip = trips[i % trips.length]
-  const passengerCount = 1 + (i % 3)
-  const createdAt = day(-i - 1, 7 + (i % 12))
-  const status = statusPattern[i % statusPattern.length]
-  const historyStatuses: OrderStatus[] = status === 'menunggu-pembayaran'
-    ? ['menunggu-pembayaran']
-    : status === 'kedaluwarsa' || status === 'dibatalkan'
-      ? ['menunggu-pembayaran', status]
-      : status === 'dibayar'
-        ? ['menunggu-pembayaran', 'dibayar']
-        : status === 'dikonfirmasi'
-          ? ['menunggu-pembayaran', 'dibayar', 'dikonfirmasi']
-          : ['menunggu-pembayaran', 'dibayar', 'dikonfirmasi', 'selesai']
-  return {
-    id: `BT-2026-${String(i + 1).padStart(4, '0')}`,
-    tripId: trip.id,
-    tripTitle: trip.title,
-    type: trip.type,
-    route: `${trip.from} → ${trip.to}`,
-    departure: trip.departure,
-    total: trip.price * passengerCount,
-    customerName: people[i % people.length].name,
-    customerEmail: `${people[i % people.length].name.toLowerCase().replace(/[^a-z]+/g, '.')}@${i % 3 === 0 ? 'gmail.com' : i % 3 === 1 ? 'yahoo.com' : 'outlook.com'}`,
-    customerPhone: `08${String(1200000000 + i * 137).slice(0, 10)}`,
-    status,
-    statusHistory: historyStatuses.map((historyStatus, index) => ({
-      status: historyStatus,
-      at: new Date(new Date(createdAt).getTime() + index * 60 * 60 * 1000).toISOString(),
-      actor: index === 0 ? 'Sistem' : historyStatus === 'dibayar' ? 'Pembayaran otomatis' : 'Admin Batam Travel',
-    })),
-    createdAt,
-    passengers: people.slice(0, passengerCount),
-  }
-})
-
-export const initialPassengers: Passenger[] = people.slice(0, 6)
 
 const customerNames = [
   'Rudi Hartono',
@@ -352,6 +339,57 @@ const customerNames = [
   'Mira Andini',
 ]
 
+const statusPattern: OrderStatus[] = [
+  'menunggu-pembayaran',
+  'dibayar',
+  'dikonfirmasi',
+  'selesai',
+  'selesai',
+  'selesai',
+  'dibatalkan',
+  'kedaluwarsa',
+]
+
+export const initialOrders: Order[] = Array.from({ length: 64 }, (_, i) => {
+  const trip = trips[i % trips.length]
+  const passengerCount = 1 + (i % 3)
+  const createdAt = day(-i - 1, 7 + (i % 12))
+  const status = statusPattern[i % statusPattern.length]
+  const historyStatuses: OrderStatus[] = status === 'menunggu-pembayaran'
+    ? ['menunggu-pembayaran']
+    : status === 'kedaluwarsa' || status === 'dibatalkan'
+      ? ['menunggu-pembayaran', status]
+      : status === 'dibayar'
+        ? ['menunggu-pembayaran', 'dibayar']
+        : status === 'dikonfirmasi'
+          ? ['menunggu-pembayaran', 'dibayar', 'dikonfirmasi']
+          : ['menunggu-pembayaran', 'dibayar', 'dikonfirmasi', 'selesai']
+  const buyerName = customerNames[i % customerNames.length]
+  return {
+    id: `BT-2026-${String(i + 1).padStart(4, '0')}`,
+    tripId: trip.id,
+    tripTitle: trip.title,
+    type: trip.type,
+    route: `${trip.from} → ${trip.to}`,
+    departure: trip.departure,
+    total: trip.price * passengerCount,
+    customerId: `CST-${String((i % customerNames.length) + 1).padStart(3, '0')}`,
+    customerName: buyerName,
+    customerEmail: `${buyerName.toLowerCase().replace(/[^a-z]+/g, '.')}@${i % 3 === 0 ? 'gmail.com' : i % 3 === 1 ? 'yahoo.com' : 'outlook.com'}`,
+    customerPhone: `08${String(1200000000 + i * 137).slice(0, 10)}`,
+    status,
+    statusHistory: historyStatuses.map((historyStatus, index) => ({
+      status: historyStatus,
+      at: new Date(new Date(createdAt).getTime() + index * 60 * 60 * 1000).toISOString(),
+      actor: index === 0 ? 'Sistem' : historyStatus === 'dibayar' ? 'Pembayaran otomatis' : 'Admin Batam Travel',
+    })),
+    createdAt,
+    passengers: people.slice(0, passengerCount),
+  }
+})
+
+export const initialPassengers: Passenger[] = people.slice(0, 6)
+
 export const customers: Customer[] = customerNames.map((name, i) => ({
   id: `CST-${String(i + 1).padStart(3, '0')}`,
   name,
@@ -359,3 +397,11 @@ export const customers: Customer[] = customerNames.map((name, i) => ({
   orders: 1 + ((i * 3) % 9),
   joined: new Date(2025, 8 + (i % 4), 2 + ((i * 5) % 26)).toISOString().slice(0, 10),
 }))
+
+export const paymentGateways: PaymentGateway[] = [
+  { id: 'PGW-001', provider: 'Midtrans', adapter: 'midtrans-snap', channel: 'Virtual Account', feeAmount: 4000, feePercent: 0, mode: 'production', active: true, apiKey: 'Mid-server-9f2c1a7b' },
+  { id: 'PGW-002', provider: 'Xendit', adapter: 'xendit-invoice', channel: 'QRIS', feeAmount: 0, feePercent: 0.7, mode: 'production', active: true, apiKey: 'xnd_production_4c8e2d' },
+  { id: 'PGW-003', provider: 'DOKU', adapter: 'doku-jokul', channel: 'Kartu kredit/debit', feeAmount: 0, feePercent: 2.9, mode: 'production', active: true, apiKey: 'doku-live-77a1f0' },
+  { id: 'PGW-004', provider: 'Duitku', adapter: 'duitku-pop', channel: 'Virtual Account', feeAmount: 3500, feePercent: 0.9, mode: 'sandbox', active: false, apiKey: 'D0001-sandbox-2b9e' },
+  { id: 'PGW-005', provider: 'Tripay', adapter: 'tripay-closed', channel: 'E-wallet', feeAmount: 0, feePercent: 1.5, mode: 'sandbox', active: false, apiKey: 'tripay-dev-5d3c8a' },
+]

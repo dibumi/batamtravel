@@ -52,8 +52,8 @@ const deleteCustomer = () => {
             <td class="text-foggy">{{ formatDate(c.joined) }}</td>
             <td>
               <div class="flex gap-1">
-                <RouterLink :to="{ name: 'admin-customer-edit', params: { id: c.id } }" class="btn btn-secondary btn-sm">
-                  <Pencil class="h-3.5 w-3.5" /> Edit
+                <RouterLink :to="{ name: 'admin-customer', params: { id: c.id } }" class="btn btn-secondary btn-sm">
+                  <Pencil class="h-3.5 w-3.5" /> Detail
                 </RouterLink>
                 <button class="btn btn-ghost btn-sm" type="button" @click="confirmDelete(c.name, c.id)">
                   <Trash2 class="h-3.5 w-3.5" /> Hapus
