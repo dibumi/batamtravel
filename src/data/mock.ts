@@ -216,6 +216,10 @@ const ferrySpecs = [
   ['Batam Centre', 'Tanjung Balai', 'Batam Fast Ferry', 315000, '2 jam', 120],
   ['Sekupang', 'Stulang Laut, Johor', 'Majestic Fast Ferry', 355000, '1 jam 35 menit', 95],
   ['Batam Centre', 'Tanjung Uban', 'Batam Ferry', 215000, '1 jam 15 menit', 75],
+  ['Batam Centre', 'Tanjung Pinang', 'Pelni Express', 275000, '1 jam 50 menit', 110],
+  ['Batam Centre', 'Karimun', 'Batam Fast Ferry', 295000, '2 jam 15 menit', 135],
+  ['Sekupang', 'Tanjung Balai Karimun', 'Majestic Fast Ferry', 310000, '2 jam 30 menit', 150],
+  ['HarbourFront, Singapura', 'Sekupang', 'Batam Fast Ferry', 390000, '1 jam 25 menit', 85],
 ] as const
 
 const ferryNames = [
@@ -229,6 +233,10 @@ const ferryNames = [
   'Batam Centre → Tanjung Balai',
   'Sekupang → Stulang Laut',
   'Batam Centre → Tanjung Uban',
+  'Batam Centre → Tanjung Pinang',
+  'Batam Centre → Karimun',
+  'Sekupang → Tanjung Balai Karimun',
+  'HarbourFront → Sekupang',
 ]
 
 const ferryDescriptions = [
@@ -242,6 +250,10 @@ const ferryDescriptions = [
   'Rute baru ke Tanjung Balai dengan jadwal pagi setiap hari.',
   'Keberangkatan sore dengan kabin luas dan kafetaria di kapal.',
   'Pilihan hemat menuju Tanjung Uban dengan kapal cepat.',
+  'Kapal cepat menuju pusat kota Tanjung Pinang dengan jadwal pagi dan sore.',
+  'Rute langsung ke Karimun dengan pilihan kursi ekonomi dan bisnis.',
+  'Perjalanan sore dari Sekupang menuju pelabuhan Tanjung Balai Karimun.',
+  'Rute pulang dari Singapura ke Sekupang dengan waktu tempuh singkat.',
 ]
 
 const paketSpecs = [
@@ -257,6 +269,9 @@ const paketSpecs = [
   ['Singapura Night Safari 2H1M', 'Batam', 'Singapura', 2650000, '2 hari 1 malam', 8, 210],
   ['Batam Spa & Culinary 1 Hari', 'Batam', 'Batam', 650000, '1 hari', 1, 180],
   ['Malaysia Legoland 2H1M', 'Batam', 'Johor', 2100000, '2 hari 1 malam', 9, 330],
+  ['Karimun Coastal Escape 2H1M', 'Batam', 'Karimun', 1250000, '2 hari 1 malam', 2, 150],
+  ['Johor City & Culinary 1 Hari', 'Batam', 'Johor', 980000, '1 hari', 1, 170],
+  ['Dumai Seafood & River Tour 3H2M', 'Batam', 'Dumai', 1950000, '3 hari 2 malam', 5, 120],
 ] as const
 
 const paketDescriptions = [
@@ -272,6 +287,9 @@ const paketDescriptions = [
   'Night Safari Singapura ditambah city tour singkat dan hotel dekat Orchard.',
   'Paket relaksasi sehari dengan spa dua jam dan tur kuliner khas Batam.',
   'Liburan keluarga ke Legoland Malaysia dengan tiket masuk dan hotel.',
+  'Menginap di tepi pantai Karimun dengan tur pulau dan makan malam seafood.',
+  'Jalan-jalan kuliner dan belanja singkat di Johor Bahru dalam satu hari.',
+  'Menjelajah sungai Dumai, pasar ikan, dan kuliner khas pesisir Riau.',
 ]
 
 export const trips: Trip[] = [
@@ -341,6 +359,18 @@ const people: Passenger[] = [
   { id: 'PSG-006', name: 'Andi Wijaya', idNumber: '2171013344550006', birthDate: '1985-03-28' },
   { id: 'PSG-007', name: 'Maya Sari', idNumber: '2171014455660007', birthDate: '1999-08-14' },
   { id: 'PSG-008', name: 'Fajar Nugroho', idNumber: '2171015566770008', birthDate: '1992-02-11' },
+  { id: 'PSG-009', name: 'Dewi Lestari', idNumber: '2171016677880009', birthDate: '1990-07-23' },
+  { id: 'PSG-010', name: 'Hendra Gunawan', idNumber: '2171017788990010', birthDate: '1983-11-09' },
+  { id: 'PSG-011', name: 'Putri Handayani', idNumber: '2171018899000011', birthDate: '1997-03-30' },
+  { id: 'PSG-012', name: 'Yusuf Maulana', idNumber: '2171019900110012', birthDate: '1995-06-15' },
+  { id: 'PSG-013', name: 'Rina Wulandari', idNumber: '2171011011120013', birthDate: '2000-10-21' },
+  { id: 'PSG-014', name: 'Bambang Sutrisno', idNumber: '2171012122130014', birthDate: '1979-01-07' },
+  { id: 'PSG-015', name: 'Citra Kirana', idNumber: '2171013233140015', birthDate: '1993-05-19' },
+  { id: 'PSG-016', name: 'Dimas Anggara', idNumber: '2171014344150016', birthDate: '1989-09-26' },
+  { id: 'PSG-017', name: 'Eka Suryani', idNumber: '2171015455160017', birthDate: '1998-12-03' },
+  { id: 'PSG-018', name: 'Galih Prasetyo', idNumber: '2171016566170018', birthDate: '1987-04-08' },
+  { id: 'PSG-019', name: 'Hana Fadhilah', idNumber: '2171017677180019', birthDate: '2002-02-14' },
+  { id: 'PSG-020', name: 'Indra Kusuma', idNumber: '2171018788190020', birthDate: '1986-08-31' },
 ]
 
 const customerNames = [
@@ -368,24 +398,57 @@ const customerNames = [
   'Kartika Dewi',
   'Lukman Hakim',
   'Mira Andini',
+  'Nadia Safitri',
+  'Oki Kurniawan',
+  'Ratna Sari',
+  'Surya Dharma',
+  'Taufik Hidayat',
+  'Umi Kalsum',
+  'Vina Oktaviani',
+  'Wahyu Setiawan',
+  'Yanti Susanti',
+  'Zainal Abidin',
+  'Ahmad Fauzi',
+  'Bella Anjani',
+  'Candra Wijaya',
+  'Dian Puspita',
+  'Eko Prasetyo',
+  'Fitri Handayani',
 ]
 
-const statusPattern: OrderStatus[] = [
-  'menunggu-pembayaran',
-  'dibayar',
-  'dikonfirmasi',
-  'selesai',
-  'selesai',
-  'selesai',
-  'dibatalkan',
-  'kedaluwarsa',
-]
+const emailDomains = ['gmail.com', 'yahoo.com', 'outlook.com', 'mail.com', 'icloud.com']
+const emailFor = (name: string, i: number) =>
+  `${name.toLowerCase().replace(/[^a-z]+/g, '.')}@${emailDomains[i % emailDomains.length]}`
 
-export const initialOrders: Order[] = Array.from({ length: 64 }, (_, i) => {
-  const trip = trips[i % trips.length]
-  const passengerCount = 1 + (i % 3)
-  const createdAt = day(-i - 1, 7 + (i % 12))
-  const status = statusPattern[i % statusPattern.length]
+const phonePrefixes = ['0812', '0813', '0821', '0822', '0852', '0857', '0878', '0896']
+
+// Status mengikuti umur pesanan: yang baru belum tentu lunas, yang lama mayoritas selesai.
+const orderStatus = (i: number): OrderStatus => {
+  if (i < 4) return 'menunggu-pembayaran'
+  if (i < 8) return i % 2 === 0 ? 'dibayar' : 'menunggu-pembayaran'
+  if (i < 20) return i % 4 === 0 ? 'menunggu-pembayaran' : i % 4 === 1 ? 'dibayar' : 'dikonfirmasi'
+  if (i % 11 === 0) return 'dibatalkan'
+  if (i % 13 === 0) return 'kedaluwarsa'
+  return 'selesai'
+}
+
+const popularTripIds = ['TRP-001', 'TRP-003', 'TRP-005', 'TRP-007', 'TRP-P01', 'TRP-P04', 'TRP-P05', 'TRP-P10']
+const popularTrips = popularTripIds.map((id) => trips.find((trip) => trip.id === id)!)
+
+// 30% pesanan jatuh ke rute/paket populer, sisanya tersebar ke semua produk.
+const pickTrip = (i: number) => {
+  const slot = (i * 11) % 100
+  if (slot < 30) return popularTrips[slot % popularTrips.length]
+  return trips[(i * 7 + 1) % trips.length]
+}
+
+export const initialOrders: Order[] = Array.from({ length: 120 }, (_, i) => {
+  const trip = pickTrip(i)
+  const passengerCount = 1 + ((i * 5) % 4)
+  const createdAt = new Date(
+    new Date(day(-Math.floor(i * 0.75) - 1, 7 + ((i * 5) % 12))).getTime() + ((i * 17) % 60) * 60000,
+  ).toISOString()
+  const status = orderStatus(i)
   const historyStatuses: OrderStatus[] = status === 'menunggu-pembayaran'
     ? ['menunggu-pembayaran']
     : status === 'kedaluwarsa' || status === 'dibatalkan'
@@ -395,7 +458,8 @@ export const initialOrders: Order[] = Array.from({ length: 64 }, (_, i) => {
         : status === 'dikonfirmasi'
           ? ['menunggu-pembayaran', 'dibayar', 'dikonfirmasi']
           : ['menunggu-pembayaran', 'dibayar', 'dikonfirmasi', 'selesai']
-  const buyerName = customerNames[i % customerNames.length]
+  const customerIndex = (i * 7 + 2) % customerNames.length
+  const buyerName = customerNames[customerIndex]
   return {
     id: `BT-2026-${String(i + 1).padStart(4, '0')}`,
     tripId: trip.id,
@@ -404,30 +468,34 @@ export const initialOrders: Order[] = Array.from({ length: 64 }, (_, i) => {
     route: `${trip.from} → ${trip.to}`,
     departure: trip.departure,
     total: trip.price * passengerCount,
-    customerId: `CST-${String((i % customerNames.length) + 1).padStart(3, '0')}`,
+    customerId: `CST-${String(customerIndex + 1).padStart(3, '0')}`,
     customerName: buyerName,
-    customerEmail: `${buyerName.toLowerCase().replace(/[^a-z]+/g, '.')}@${i % 3 === 0 ? 'gmail.com' : i % 3 === 1 ? 'yahoo.com' : 'outlook.com'}`,
-    customerPhone: `08${String(1200000000 + i * 137).slice(0, 10)}`,
+    customerEmail: emailFor(buyerName, customerIndex),
+    customerPhone: `${phonePrefixes[i % phonePrefixes.length]}${String(10000000 + ((i * 3571) % 89999999)).slice(0, 8)}`,
     status,
     statusHistory: historyStatuses.map((historyStatus, index) => ({
       status: historyStatus,
-      at: new Date(new Date(createdAt).getTime() + index * 60 * 60 * 1000).toISOString(),
+      at: new Date(new Date(createdAt).getTime() + index * (3 + (i % 6)) * 60 * 60 * 1000).toISOString(),
       actor: index === 0 ? 'Sistem' : historyStatus === 'dibayar' ? 'Pembayaran otomatis' : 'Admin Batam Travel',
     })),
     createdAt,
-    passengers: people.slice(0, passengerCount),
+    passengers: Array.from({ length: passengerCount }, (_, k) => ({
+      ...people[(i * 3 + k) % people.length],
+    })),
   }
 })
 
 export const initialPassengers: Passenger[] = people.slice(0, 6)
 
-export const customers: Customer[] = customerNames.map((name, i) => ({
-  id: `CST-${String(i + 1).padStart(3, '0')}`,
-  name,
-  email: `${name.toLowerCase().replace(/[^a-z]+/g, '.')}@${i % 3 === 0 ? 'gmail.com' : i % 3 === 1 ? 'yahoo.com' : 'outlook.com'}`,
-  orders: 1 + ((i * 3) % 9),
-  joined: new Date(2025, 8 + (i % 4), 2 + ((i * 5) % 26)).toISOString().slice(0, 10),
-}))
+export const customers: Customer[] = customerNames.map((name, i) => {
+  const id = `CST-${String(i + 1).padStart(3, '0')}`
+  const own = initialOrders.filter((o) => o.customerId === id)
+  const earliest = own.reduce((min, o) => (o.createdAt < min ? o.createdAt : min), own[0]?.createdAt ?? '')
+  const joined = earliest
+    ? new Date(new Date(earliest).getTime() - (((i * 37) % 240) + 14) * 86400000).toISOString().slice(0, 10)
+    : '2025-09-01'
+  return { id, name, email: emailFor(name, i), orders: own.length, joined }
+})
 
 export const paymentGateways: PaymentGateway[] = [
   { id: 'PGW-001', provider: 'Midtrans', adapter: 'midtrans-snap', channel: 'Virtual Account', feeAmount: 4000, feePercent: 0, mode: 'production', active: true, apiKey: 'Mid-server-9f2c1a7b' },
@@ -443,6 +511,9 @@ export const employees: Employee[] = [
   { id: 'EMP-003', name: 'Andi Pratama', position: 'Marketing', email: 'andi@batamtravel.test' },
   { id: 'EMP-004', name: 'Dewi Lestari', position: 'Finance', email: 'dewi@batamtravel.test' },
   { id: 'EMP-005', name: 'Bima Saputra', position: 'Ticketing Staff', email: 'bima@batamtravel.test' },
+  { id: 'EMP-006', name: 'Rina Kusuma', position: 'HR & GA', email: 'rina@batamtravel.test' },
+  { id: 'EMP-007', name: 'Yogi Firmansyah', position: 'Sales Manager', email: 'yogi@batamtravel.test' },
+  { id: 'EMP-008', name: 'Nabila Putri', position: 'Content Creator', email: 'nabila@batamtravel.test' },
 ]
 
 export const projects: Project[] = [
@@ -496,6 +567,36 @@ export const projects: Project[] = [
     leadId: 'EMP-003',
     reference: null,
   },
+  {
+    id: 'PRJ-006',
+    name: 'Peluncuran Rute Karimun & Tanjung Pinang',
+    description: 'Perkenalan rute feri baru ke Karimun dan Tanjung Pinang ke agen dan pelanggan.',
+    status: 'berjalan',
+    startDate: '2026-12-10',
+    dueDate: '2027-01-20',
+    leadId: 'EMP-007',
+    reference: { type: 'trip', id: 'TRP-021' },
+  },
+  {
+    id: 'PRJ-007',
+    name: 'Audit Kepuasan Pelanggan Q4',
+    description: 'Kumpulkan dan analisis feedback pelanggan kuartal keempat untuk perbaikan layanan.',
+    status: 'selesai',
+    startDate: '2026-11-15',
+    dueDate: '2026-12-20',
+    leadId: 'EMP-002',
+    reference: null,
+  },
+  {
+    id: 'PRJ-008',
+    name: 'Onboarding Mitra Hotel Bintan',
+    description: 'Kerja sama paket menginap dengan hotel mitra di kawasan Lagoi dan sekitarnya.',
+    status: 'perencanaan',
+    startDate: '2026-12-22',
+    dueDate: '2027-01-31',
+    leadId: 'EMP-007',
+    reference: { type: 'trip', id: 'TRP-P01' },
+  },
 ]
 
 export const tasks: ProjectTask[] = [
@@ -515,4 +616,24 @@ export const tasks: ProjectTask[] = [
   { id: 'TSK-014', projectId: 'PRJ-005', title: 'Susun kalender konten Januari', description: 'Tentukan tema mingguan dan jadwal posting untuk semua kanal.', assigneeId: 'EMP-003', status: 'belum', dueDate: '2027-01-05' },
   { id: 'TSK-015', projectId: 'PRJ-005', title: 'Riset tren destinasi akhir pekan', description: 'Kumpulkan 5 destinasi yang naik pencariannya dari data review pelanggan.', assigneeId: 'EMP-002', status: 'belum', dueDate: '2027-01-07' },
   { id: 'TSK-016', projectId: 'PRJ-005', title: 'Siapkan foto produk baru', description: 'Foto ulang 3 paket wisata dengan latar seragam.', assigneeId: 'EMP-003', status: 'belum', dueDate: '2027-01-10' },
+  { id: 'TSK-017', projectId: 'PRJ-006', title: 'Siapkan jadwal keberangkatan rute Karimun', description: 'Finalkan jam berangkat dan durasi tempuh untuk rute baru.', assigneeId: 'EMP-001', status: 'proses', dueDate: '2026-12-29' },
+  { id: 'TSK-018', projectId: 'PRJ-006', title: 'Koordinasi agen tiket Tanjung Pinang', description: 'Kirim rincian rute dan komisi ke agen tiket mitra di Tanjung Pinang.', assigneeId: 'EMP-007', status: 'belum', dueDate: '2027-01-03' },
+  { id: 'TSK-019', projectId: 'PRJ-006', title: 'Publikasikan rute baru di media sosial', description: 'Siapkan unggahan teaser dan jadwal perkenalan rute baru.', assigneeId: 'EMP-008', status: 'belum', dueDate: '2027-01-06' },
+  { id: 'TSK-020', projectId: 'PRJ-006', title: 'Uji pemesanan rute baru di checkout', description: 'Pastikan rute Karimun muncul di pencarian dan bisa dipesan sampai pembayaran.', assigneeId: 'EMP-002', status: 'belum', dueDate: '2027-01-08' },
+  { id: 'TSK-021', projectId: 'PRJ-007', title: 'Susun kuesioner kepuasan pelanggan', description: 'Buat 10 pertanyaan singkat tentang pengalaman pemesanan dan perjalanan.', assigneeId: 'EMP-002', status: 'selesai', dueDate: '2026-12-08' },
+  { id: 'TSK-022', projectId: 'PRJ-007', title: 'Analisis keluhan pelanggan Q4', description: 'Kelompokkan tiket keluhan berdasarkan tema dan hitung frekuensinya.', assigneeId: 'EMP-006', status: 'selesai', dueDate: '2026-12-14' },
+  { id: 'TSK-023', projectId: 'PRJ-007', title: 'Buat laporan rekomendasi perbaikan layanan', description: 'Rangkum temuan audit dan usulan perbaikan untuk tiap kanal layanan.', assigneeId: 'EMP-001', status: 'selesai', dueDate: '2026-12-18' },
+  { id: 'TSK-024', projectId: 'PRJ-007', title: 'Presentasi hasil audit ke manajemen', description: 'Siapkan slide ringkas dan paparkan hasil audit di rapat bulanan.', assigneeId: 'EMP-004', status: 'selesai', dueDate: '2026-12-20' },
+  { id: 'TSK-025', projectId: 'PRJ-008', title: 'Daftar hotel mitra di kawasan Lagoi', description: 'Kumpulkan daftar hotel dan kontak sales yang berpotensi diajak kerja sama.', assigneeId: 'EMP-007', status: 'selesai', dueDate: '2026-12-24' },
+  { id: 'TSK-026', projectId: 'PRJ-008', title: 'Siapkan skema komisi mitra hotel', description: 'Hitung persentase komisi dan ketentuan pembayaran untuk hotel mitra.', assigneeId: 'EMP-004', status: 'proses', dueDate: '2027-01-04' },
+  { id: 'TSK-027', projectId: 'PRJ-008', title: 'Buat materi presentasi kerja sama', description: 'Susun deck keunggulan paket dan jangkauan pelanggan Batam Travel.', assigneeId: 'EMP-008', status: 'belum', dueDate: '2027-01-09' },
+  { id: 'TSK-028', projectId: 'PRJ-008', title: 'Jadwalkan kunjungan ke hotel mitra', description: 'Atur jadwal kunjungan dan tim yang akan hadir ke tiap hotel.', assigneeId: 'EMP-001', status: 'belum', dueDate: '2027-01-14' },
+  { id: 'TSK-029', projectId: 'PRJ-001', title: 'Siapkan email blast promo Nataru', description: 'Susun subjek, isi email, dan segmen pelanggan untuk kampanye promo.', assigneeId: 'EMP-008', status: 'proses', dueDate: '2026-12-21' },
+  { id: 'TSK-030', projectId: 'PRJ-001', title: 'Evaluasi performa kode promo', description: 'Bandingkan jumlah pemakaian tiap kode promo dan dampaknya ke penjualan.', assigneeId: 'EMP-004', status: 'belum', dueDate: '2026-12-30' },
+  { id: 'TSK-031', projectId: 'PRJ-002', title: 'Konfirmasi ketersediaan kursi ke operator', description: 'Pastikan jumlah kursi yang dipesan sesuai manifest sebelum keberangkatan.', assigneeId: 'EMP-005', status: 'selesai', dueDate: '2026-12-12' },
+  { id: 'TSK-032', projectId: 'PRJ-002', title: 'Briefing tim check-in keberangkatan', description: 'Bagi tugas petugas check-in dan siapkan daftar peserta per kelompok.', assigneeId: 'EMP-007', status: 'proses', dueDate: '2026-12-21' },
+  { id: 'TSK-033', projectId: 'PRJ-003', title: 'Rekonsiliasi transaksi QRIS Xendit', description: 'Cocokkan pembayaran QRIS yang masuk dengan status pesanan terkait.', assigneeId: 'EMP-004', status: 'selesai', dueDate: '2026-12-16' },
+  { id: 'TSK-034', projectId: 'PRJ-003', title: 'Laporan arus kas bulanan', description: 'Rekap pemasukan dan pengeluaran operasional bulan Desember.', assigneeId: 'EMP-006', status: 'belum', dueDate: '2026-12-31' },
+  { id: 'TSK-035', projectId: 'PRJ-004', title: 'Verifikasi arsip digital dengan fisik', description: 'Cek sampel arsip hasil scan terhadap tiket fisik aslinya.', assigneeId: 'EMP-005', status: 'selesai', dueDate: '2026-12-09' },
+  { id: 'TSK-036', projectId: 'PRJ-005', title: 'Rencana konten video reels Januari', description: 'Tentukan ide dan jadwal produksi video pendek untuk kanal media sosial.', assigneeId: 'EMP-008', status: 'belum', dueDate: '2027-01-08' },
 ]
