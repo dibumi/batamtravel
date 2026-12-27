@@ -25,7 +25,7 @@ const icons = {
 
 <template>
   <span class="badge">
-    <component :is="icons[status]" class="h-3.5 w-3.5" :class="status === 'menunggu-pembayaran' ? 'text-rausch' : 'text-hof'" />
+    <component :is="icons[status]" class="h-3.5 w-3.5" :class="status === 'menunggu-pembayaran' ? 'text-accent' : 'text-hof'" />
     {{ labels[status] }}
   </span>
 </template>

@@ -34,7 +34,7 @@ const { isFavorite, toggleFavorite } = useStore()
       >
         <Heart
           class="h-5 w-5 drop-shadow transition-colors"
-          :class="isFavorite(trip.id) ? 'fill-rausch text-rausch' : 'text-white'"
+          :class="isFavorite(trip.id) ? 'fill-accent text-accent' : 'text-white'"
         />
       </button>
     </div>

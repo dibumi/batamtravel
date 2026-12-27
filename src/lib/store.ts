@@ -1,14 +1,20 @@
 import { reactive, toRaw } from 'vue'
 import {
   customers as seedCustomers,
+  employees as seedEmployees,
   initialOrders,
   initialPassengers,
   paymentGateways as seedPaymentGateways,
+  projects as seedProjects,
+  tasks as seedTasks,
   trips as seedTrips,
   type Customer,
+  type Employee,
   type Order,
   type Passenger,
   type PaymentGateway,
+  type Project,
+  type ProjectTask,
   type Trip,
 } from '../data/mock'
 
@@ -31,6 +37,9 @@ interface State {
   trips: Trip[]
   customers: Customer[]
   paymentGateways: PaymentGateway[]
+  employees: Employee[]
+  projects: Project[]
+  tasks: ProjectTask[]
   cart: {
     trip: Trip
     passengerCount: number
@@ -52,6 +61,9 @@ const state = reactive<State>({
   trips: structuredClone(seedTrips),
   customers: structuredClone(seedCustomers),
   paymentGateways: structuredClone(seedPaymentGateways),
+  employees: structuredClone(seedEmployees),
+  projects: structuredClone(seedProjects),
+  tasks: structuredClone(seedTasks),
   cart: null,
   paymentMethod: 'va',
   lastOrderId: null,
@@ -174,6 +186,56 @@ export const useStore = () => {
     if (gateway) gateway.active = !gateway.active
   }
 
+  const upsertEmployee = (employee: Employee) => {
+    const index = state.employees.findIndex((e) => e.id === employee.id)
+    if (index >= 0) state.employees[index] = employee
+    else state.employees.unshift(employee)
+  }
+
+  // Karyawan yang dihapus tidak membuang project/task; penanggung jawabnya dikosongkan.
+  const removeEmployee = (id: string) => {
+    state.employees = state.employees.filter((e) => e.id !== id)
+    state.projects.forEach((p) => {
+      if (p.leadId === id) p.leadId = ''
+    })
+    state.tasks.forEach((t) => {
+      if (t.assigneeId === id) t.assigneeId = ''
+    })
+  }
+
+  const upsertProject = (project: Project) => {
+    const index = state.projects.findIndex((p) => p.id === project.id)
+    if (index >= 0) state.projects[index] = project
+    else state.projects.unshift(project)
+  }
+
+  const removeProject = (id: string) => {
+    state.projects = state.projects.filter((p) => p.id !== id)
+    state.tasks = state.tasks.filter((t) => t.projectId !== id)
+  }
+
+  const upsertTask = (task: ProjectTask) => {
+    const index = state.tasks.findIndex((t) => t.id === task.id)
+    if (index >= 0) state.tasks[index] = task
+    else state.tasks.push(task)
+  }
+
+  const removeTask = (id: string) => {
+    state.tasks = state.tasks.filter((t) => t.id !== id)
+  }
+
+  const referenceLabel = (ref: Project['reference']) => {
+    if (!ref) return ''
+    if (ref.type === 'trip') return state.trips.find((t) => t.id === ref.id)?.title ?? ref.id
+    const order = state.orders.find((o) => o.id === ref.id)
+    return order ? `${order.id} · ${order.customerName}` : ref.id
+  }
+
+  const referenceRoute = (ref: NonNullable<Project['reference']>) =>
+    ref.type === 'trip'
+      ? { name: 'admin-trip', params: { id: ref.id } }
+      : { name: 'admin-order', params: { id: ref.id } }
+
   const isFavorite = (tripId: string) => state.favorites.includes(tripId)
 
   const toggleFavorite = (tripId: string) => {
@@ -199,6 +261,14 @@ export const useStore = () => {
     upsertPaymentGateway,
     removePaymentGateway,
     togglePaymentGateway,
+    upsertEmployee,
+    removeEmployee,
+    upsertProject,
+    removeProject,
+    upsertTask,
+    removeTask,
+    referenceLabel,
+    referenceRoute,
     isFavorite,
     toggleFavorite,
     upsertPassenger,

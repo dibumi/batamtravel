@@ -26,7 +26,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
     <div v-if="open" class="fixed inset-0 z-[100] grid place-items-center bg-black/40 p-4" @click.self="emit('cancel')">
       <section role="alertdialog" aria-modal="true" :aria-label="title" class="w-full max-w-md rounded-[16px] bg-white p-6 shadow-overlay">
         <div class="flex items-start gap-3">
-          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-rausch/10 text-rausch"><AlertTriangle class="h-5 w-5" /></span>
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent/10 text-accent"><AlertTriangle class="h-5 w-5" /></span>
           <div class="min-w-0 flex-1">
             <h2 class="text-[18px] font-semibold text-hof">{{ title }}</h2>
             <p class="mt-2 text-[14px]/[1.6] text-foggy">{{ message }}</p>

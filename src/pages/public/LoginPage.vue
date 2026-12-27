@@ -20,7 +20,7 @@ const onGoogleLogin = () => {
   <div class="flex min-h-screen items-center justify-center bg-faint px-4 py-10">
     <div class="w-full max-w-[440px]">
       <RouterLink :to="{ name: 'home' }" class="mb-6 flex items-center justify-center gap-2">
-        <svg viewBox="0 0 24 24" class="h-7 w-7 text-rausch" fill="currentColor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="h-7 w-7 text-accent" fill="currentColor" aria-hidden="true">
           <path d="M12 2.2c-1.6 0-2.7 1-3.5 2.8L2.6 17.4A4.6 4.6 0 0 0 6.8 24c1.6 0 3-.8 4.1-2.2.6-.7 1-1.4 1.1-1.6.1.2.5.9 1.1 1.6 1.1 1.4 2.5 2.2 4.1 2.2a4.6 4.6 0 0 0 4.2-6.6L15.5 5C14.7 3.2 13.6 2.2 12 2.2Zm0 13.1c-.8-1.1-2.3-3.4-2.3-4.9a2.3 2.3 0 1 1 4.6 0c0 1.5-1.5 3.8-2.3 4.9Z" />
         </svg>
         <span class="text-[22px]/[1.18] font-semibold tracking-[-0.02em] text-hof">Batam Travel</span>

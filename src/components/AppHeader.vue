@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { ChevronDown, ClipboardList, LayoutDashboard, LogOut, Menu, Ticket, UserRound, Users, Home } from 'lucide-vue-next'
+import { ChevronDown, ClipboardList, LayoutDashboard, LogOut, Menu, UserRound, Users, Home } from 'lucide-vue-next'
 import { useStore } from '../lib/store'
-
-const props = withDefaults(defineProps<{ admin?: boolean }>(), { admin: false })
 
 const { state, logout } = useStore()
 const router = useRouter()
@@ -13,20 +11,11 @@ const root = ref<HTMLElement | null>(null)
 
 const isAdmin = computed(() => state.user?.role === 'admin')
 
-const links = computed(() =>
-  props.admin
-    ? [
-        { to: { name: 'admin-home' }, label: 'Ringkasan' },
-        { to: { name: 'admin-orders' }, label: 'Pesanan' },
-        { to: { name: 'admin-trips' }, label: 'Tiket & jadwal' },
-        { to: { name: 'admin-customers' }, label: 'Pelanggan' },
-      ]
-    : [
-        { to: { name: 'home' }, label: 'Beranda' },
-        { to: { name: 'search', query: { type: 'tiket' } }, label: 'Tiket' },
-        { to: { name: 'search', query: { type: 'paket' } }, label: 'Paket wisata' },
-      ],
-)
+const links = [
+  { to: { name: 'home' }, label: 'Beranda' },
+  { to: { name: 'search', query: { type: 'tiket' } }, label: 'Tiket' },
+  { to: { name: 'search', query: { type: 'paket' } }, label: 'Paket wisata' },
+]
 
 const accountLinks = computed(() => [
   { to: { name: 'account-home' }, label: 'Ringkasan', icon: Home },
@@ -52,16 +41,10 @@ onUnmounted(() => document.removeEventListener('click', close))
   <header class="sticky top-0 z-30 bg-white">
     <div class="container-page flex h-[80px] items-center justify-between gap-4 border-b border-bebe">
       <RouterLink :to="{ name: 'home' }" class="flex shrink-0 items-center gap-2">
-        <template v-if="props.admin">
-          <span class="grid h-8 w-8 place-items-center rounded-full bg-hof text-[12px] font-semibold text-white">BT</span>
-          <span class="text-[16px] font-medium text-hof">Batam Travel <span class="text-foggy">· Admin</span></span>
-        </template>
-        <template v-else>
-          <svg viewBox="0 0 24 24" class="h-7 w-7 text-rausch" fill="currentColor" aria-hidden="true">
-            <path d="M12 2.2c-1.6 0-2.7 1-3.5 2.8L2.6 17.4A4.6 4.6 0 0 0 6.8 24c1.6 0 3-.8 4.1-2.2.6-.7 1-1.4 1.1-1.6.1.2.5.9 1.1 1.6 1.1 1.4 2.5 2.2 4.1 2.2a4.6 4.6 0 0 0 4.2-6.6L15.5 5C14.7 3.2 13.6 2.2 12 2.2Zm0 13.1c-.8-1.1-2.3-3.4-2.3-4.9a2.3 2.3 0 1 1 4.6 0c0 1.5-1.5 3.8-2.3 4.9Z" />
-          </svg>
-          <span class="text-[22px]/[1.18] font-semibold tracking-[-0.02em] text-hof">Batam Travel</span>
-        </template>
+        <svg viewBox="0 0 24 24" class="h-7 w-7 text-accent" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.2c-1.6 0-2.7 1-3.5 2.8L2.6 17.4A4.6 4.6 0 0 0 6.8 24c1.6 0 3-.8 4.1-2.2.6-.7 1-1.4 1.1-1.6.1.2.5.9 1.1 1.6 1.1 1.4 2.5 2.2 4.1 2.2a4.6 4.6 0 0 0 4.2-6.6L15.5 5C14.7 3.2 13.6 2.2 12 2.2Zm0 13.1c-.8-1.1-2.3-3.4-2.3-4.9a2.3 2.3 0 1 1 4.6 0c0 1.5-1.5 3.8-2.3 4.9Z" />
+        </svg>
+        <span class="text-[22px]/[1.18] font-semibold tracking-[-0.02em] text-hof">Batam Travel</span>
       </RouterLink>
 
       <nav class="hidden items-center gap-6 lg:flex">
@@ -74,11 +57,8 @@ onUnmounted(() => document.removeEventListener('click', close))
         >
           {{ link.label }}
         </RouterLink>
-        <RouterLink
-          :to="props.admin ? { name: 'home' } : { name: 'admin-home' }"
-          class="text-[14px] font-medium text-foggy hover:text-hof"
-        >
-          {{ props.admin ? 'Lihat situs' : 'Admin' }}
+        <RouterLink :to="{ name: 'admin-home' }" class="text-[14px] font-medium text-foggy hover:text-hof">
+          Admin
         </RouterLink>
       </nav>
 
@@ -105,7 +85,7 @@ onUnmounted(() => document.removeEventListener('click', close))
           >
             <p class="truncate px-4 pb-2 text-[12px] text-foggy">{{ state.user.email }}</p>
             <RouterLink
-              v-for="link in (props.admin ? [] : accountLinks)"
+              v-for="link in accountLinks"
               :key="link.label"
               :to="link.to"
               class="flex items-center gap-2.5 px-4 py-2 text-[14px] text-hof hover:bg-faint"
@@ -117,29 +97,13 @@ onUnmounted(() => document.removeEventListener('click', close))
             </RouterLink>
             <RouterLink
               v-if="isAdmin"
-              :to="props.admin ? { name: 'home' } : { name: 'admin-home' }"
+              :to="{ name: 'admin-home' }"
               class="flex items-center gap-2.5 border-t border-bebe px-4 py-2 text-[14px] font-medium text-hof hover:bg-faint"
               role="menuitem"
               @click="open = false"
             >
               <LayoutDashboard class="h-4 w-4 text-foggy" />
-              {{ props.admin ? 'Ke situs publik' : 'Dashboard admin' }}
-            </RouterLink>
-            <RouterLink
-              v-if="props.admin"
-              v-for="link in [
-                { to: { name: 'admin-orders' }, label: 'Pesanan', icon: ClipboardList },
-                { to: { name: 'admin-trips' }, label: 'Tiket & jadwal', icon: Ticket },
-                { to: { name: 'admin-customers' }, label: 'Pelanggan', icon: Users },
-              ]"
-              :key="link.label"
-              :to="link.to"
-              class="flex items-center gap-2.5 px-4 py-2 text-[14px] text-hof hover:bg-faint"
-              role="menuitem"
-              @click="open = false"
-            >
-              <component :is="link.icon" class="h-4 w-4 text-foggy" />
-              {{ link.label }}
+              Dashboard admin
             </RouterLink>
             <div class="mt-1 border-t border-bebe pt-1">
               <button

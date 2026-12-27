@@ -72,6 +72,37 @@ export interface PaymentGateway {
   apiKey: string
 }
 
+export type ProjectStatus = 'perencanaan' | 'berjalan' | 'selesai'
+export type TaskStatus = 'belum' | 'proses' | 'selesai'
+
+export interface Employee {
+  id: string
+  name: string
+  position: string
+  email: string
+}
+
+export interface Project {
+  id: string
+  name: string
+  description: string
+  status: ProjectStatus
+  startDate: string
+  dueDate: string
+  leadId: string
+  reference: { type: 'trip' | 'order'; id: string } | null
+}
+
+export interface ProjectTask {
+  id: string
+  projectId: string
+  title: string
+  description: string
+  assigneeId: string
+  status: TaskStatus
+  dueDate: string
+}
+
 export interface PaymentProviderOption {
   provider: string
   adapters: string[]
@@ -404,4 +435,84 @@ export const paymentGateways: PaymentGateway[] = [
   { id: 'PGW-003', provider: 'DOKU', adapter: 'doku-jokul', channel: 'Kartu kredit/debit', feeAmount: 0, feePercent: 2.9, mode: 'production', active: true, apiKey: 'doku-live-77a1f0' },
   { id: 'PGW-004', provider: 'Duitku', adapter: 'duitku-pop', channel: 'Virtual Account', feeAmount: 3500, feePercent: 0.9, mode: 'sandbox', active: false, apiKey: 'D0001-sandbox-2b9e' },
   { id: 'PGW-005', provider: 'Tripay', adapter: 'tripay-closed', channel: 'E-wallet', feeAmount: 0, feePercent: 1.5, mode: 'sandbox', active: false, apiKey: 'tripay-dev-5d3c8a' },
+]
+
+export const employees: Employee[] = [
+  { id: 'EMP-001', name: 'Rangga Prasetya', position: 'Manajer Operasional', email: 'rangga@batamtravel.test' },
+  { id: 'EMP-002', name: 'Siti Rahmawati', position: 'Customer Service', email: 'siti@batamtravel.test' },
+  { id: 'EMP-003', name: 'Andi Pratama', position: 'Marketing', email: 'andi@batamtravel.test' },
+  { id: 'EMP-004', name: 'Dewi Lestari', position: 'Finance', email: 'dewi@batamtravel.test' },
+  { id: 'EMP-005', name: 'Bima Saputra', position: 'Ticketing Staff', email: 'bima@batamtravel.test' },
+]
+
+export const projects: Project[] = [
+  {
+    id: 'PRJ-001',
+    name: 'Promo Liburan Akhir Tahun',
+    description: 'Kampanye promo paket wisata dan tiket feri untuk musim liburan Desember.',
+    status: 'berjalan',
+    startDate: '2026-11-01',
+    dueDate: '2026-12-31',
+    leadId: 'EMP-003',
+    reference: null,
+  },
+  {
+    id: 'PRJ-002',
+    name: 'Keberangkatan Bintan Weekend',
+    description: 'Persiapan operasional paket Bintan Weekend Escape 3H2M.',
+    status: 'berjalan',
+    startDate: '2026-12-01',
+    dueDate: '2026-12-22',
+    leadId: 'EMP-001',
+    reference: { type: 'trip', id: 'TRP-P01' },
+  },
+  {
+    id: 'PRJ-003',
+    name: 'Rekonsiliasi Pembayaran Desember',
+    description: 'Cocokkan transaksi payment gateway dengan pesanan dan setoran pajak.',
+    status: 'berjalan',
+    startDate: '2026-12-01',
+    dueDate: '2026-12-31',
+    leadId: 'EMP-004',
+    reference: { type: 'order', id: 'BT-2026-0002' },
+  },
+  {
+    id: 'PRJ-004',
+    name: 'Arsip Tiket Feri Q4',
+    description: 'Digitalisasi dan penataan arsip tiket feri kuartal keempat.',
+    status: 'selesai',
+    startDate: '2026-10-01',
+    dueDate: '2026-12-12',
+    leadId: 'EMP-005',
+    reference: { type: 'trip', id: 'TRP-001' },
+  },
+  {
+    id: 'PRJ-005',
+    name: 'Rencana Konten Januari',
+    description: 'Kalender konten dan riset destinasi untuk bulan Januari.',
+    status: 'perencanaan',
+    startDate: '2026-12-20',
+    dueDate: '2027-01-15',
+    leadId: 'EMP-003',
+    reference: null,
+  },
+]
+
+export const tasks: ProjectTask[] = [
+  { id: 'TSK-001', projectId: 'PRJ-001', title: 'Siapkan materi iklan Instagram', description: 'Buat 3 varian carousel dan copy singkat untuk promo Nataru, ukuran 1080x1350.', assigneeId: 'EMP-003', status: 'selesai', dueDate: '2026-12-05' },
+  { id: 'TSK-002', projectId: 'PRJ-001', title: 'Tulis landing page promo', description: 'Headline, benefit, dan CTA untuk halaman promo liburan akhir tahun.', assigneeId: 'EMP-003', status: 'proses', dueDate: '2026-12-20' },
+  { id: 'TSK-003', projectId: 'PRJ-001', title: 'Verifikasi kode promo di checkout', description: 'Uji kode NATARU10 di alur checkout, pastikan diskon terhitung benar.', assigneeId: 'EMP-002', status: 'belum', dueDate: '2026-12-22' },
+  { id: 'TSK-004', projectId: 'PRJ-001', title: 'Hitung anggaran promo', description: 'Estimasi potongan harga dan dampaknya ke margin tiket feri.', assigneeId: 'EMP-004', status: 'belum', dueDate: '2026-12-24' },
+  { id: 'TSK-005', projectId: 'PRJ-002', title: 'Cross-check daftar penumpang dengan operator', description: 'Cocokkan manifest peserta dengan data Bintan Resort Ferries.', assigneeId: 'EMP-005', status: 'selesai', dueDate: '2026-12-14' },
+  { id: 'TSK-006', projectId: 'PRJ-002', title: 'Hubungi peserta untuk konfirmasi jadwal', description: 'Telepon atau WhatsApp semua peserta, catat yang belum konfirmasi.', assigneeId: 'EMP-002', status: 'proses', dueDate: '2026-12-19' },
+  { id: 'TSK-007', projectId: 'PRJ-002', title: 'Terbitkan e-tiket Bintan Weekend', description: 'Kirim e-tiket ke email peserta setelah pembayaran lunas.', assigneeId: 'EMP-005', status: 'belum', dueDate: '2026-12-21' },
+  { id: 'TSK-008', projectId: 'PRJ-002', title: 'Koordinasi check-in terminal', description: 'Siapkan meja check-in dan seragam tim di Batam Centre.', assigneeId: 'EMP-001', status: 'belum', dueDate: '2026-12-22' },
+  { id: 'TSK-009', projectId: 'PRJ-003', title: 'Cocokkan mutasi gateway dengan pesanan', description: 'Cek selisih setoran Midtrans dan Xendit per tanggal transaksi.', assigneeId: 'EMP-004', status: 'proses', dueDate: '2026-12-18' },
+  { id: 'TSK-010', projectId: 'PRJ-003', title: 'Tindak lanjuti pesanan kedaluwarsa', description: 'Verifikasi pesanan kedaluwarsa tidak memiliki pembayaran masuk.', assigneeId: 'EMP-002', status: 'belum', dueDate: '2026-12-23' },
+  { id: 'TSK-011', projectId: 'PRJ-003', title: 'Setor laporan pajak transaksi', description: 'Rekap PPN transaksi Desember dan kirim ke konsultan pajak.', assigneeId: 'EMP-004', status: 'belum', dueDate: '2026-12-28' },
+  { id: 'TSK-012', projectId: 'PRJ-004', title: 'Scan arsip tiket feri Q4', description: 'Scan semua bukti tiket fisik kuartal keempat ke folder arsip.', assigneeId: 'EMP-005', status: 'selesai', dueDate: '2026-12-10' },
+  { id: 'TSK-013', projectId: 'PRJ-004', title: 'Rapikan penamaan file arsip', description: 'Pakai format YYYY-MM-DD_rute_nomor-tiket untuk semua berkas.', assigneeId: 'EMP-001', status: 'selesai', dueDate: '2026-12-11' },
+  { id: 'TSK-014', projectId: 'PRJ-005', title: 'Susun kalender konten Januari', description: 'Tentukan tema mingguan dan jadwal posting untuk semua kanal.', assigneeId: 'EMP-003', status: 'belum', dueDate: '2027-01-05' },
+  { id: 'TSK-015', projectId: 'PRJ-005', title: 'Riset tren destinasi akhir pekan', description: 'Kumpulkan 5 destinasi yang naik pencariannya dari data review pelanggan.', assigneeId: 'EMP-002', status: 'belum', dueDate: '2027-01-07' },
+  { id: 'TSK-016', projectId: 'PRJ-005', title: 'Siapkan foto produk baru', description: 'Foto ulang 3 paket wisata dengan latar seragam.', assigneeId: 'EMP-003', status: 'belum', dueDate: '2027-01-10' },
 ]

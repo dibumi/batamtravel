@@ -35,7 +35,7 @@ const go = () => {
           {{ option }}
         </button>
       </div>
-      <button class="rounded-full bg-rausch px-3 py-1 text-[12px] font-semibold text-white hover:bg-rausch-600" type="button" @click="go">
+      <button class="rounded-full bg-accent px-3 py-1 text-[12px] font-semibold text-white hover:bg-accent-600" type="button" @click="go">
         {{ area === 'publik' ? 'Buka' : area === 'akun' ? (isLoggedIn ? 'Buka akun' : 'Masuk & buka') : 'Buka admin demo' }}
       </button>
     </div>

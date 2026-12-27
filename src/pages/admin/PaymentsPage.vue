@@ -223,7 +223,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
               <input v-model="draft.active" type="checkbox" class="h-4 w-4 accent-hof" />
               Aktifkan gateway ini
             </label>
-            <p v-if="error" class="text-[12px] font-medium text-rausch">{{ error }}</p>
+            <p v-if="error" class="text-[12px] font-medium text-accent">{{ error }}</p>
             <div class="flex justify-end gap-2 border-t border-bebe pt-4">
               <button class="btn btn-secondary" type="button" @click="formOpen = false">Batal</button>
               <button class="btn btn-primary" type="submit">{{ draft.id ? 'Simpan perubahan' : 'Tambah gateway' }}</button>

@@ -86,8 +86,8 @@ const confirmCancel = () => {
         </RouterLink>
         <h1 class="mt-2 text-[28px]/[1.43] font-bold text-hof">Selesaikan pembayaran Anda</h1>
         <p class="mt-1 flex items-center gap-1.5 text-[14px] text-foggy">
-          <Timer class="h-4 w-4 text-rausch" />
-          Selesaikan dalam <span class="font-semibold text-rausch">{{ countdown }}</span> menit
+          <Timer class="h-4 w-4 text-accent" />
+          Selesaikan dalam <span class="font-semibold text-accent">{{ countdown }}</span> menit
         </p>
 
         <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_340px]">
@@ -120,7 +120,7 @@ const confirmCancel = () => {
             <template v-else>
               <div class="flex items-center justify-between">
                 <h2 class="text-[20px]/[1.2] font-semibold tracking-[-0.009em] text-hof">Menunggu pembayaran</h2>
-                <span class="badge"><span class="h-1.5 w-1.5 rounded-full bg-rausch" />{{ countdown }}</span>
+                <span class="badge"><span class="h-1.5 w-1.5 rounded-full bg-accent" />{{ countdown }}</span>
               </div>
 
               <div v-if="method === 'va'" class="mt-4 rounded-[12px] border border-bebe p-4">
@@ -178,7 +178,7 @@ const confirmCancel = () => {
               </div>
               <div class="flex justify-between">
                 <dt class="text-foggy">Status</dt>
-                <dd><span class="badge"><span class="h-1.5 w-1.5 rounded-full bg-rausch" />Menunggu pembayaran</span></dd>
+                <dd><span class="badge"><span class="h-1.5 w-1.5 rounded-full bg-accent" />Menunggu pembayaran</span></dd>
               </div>
               <div class="flex justify-between border-t border-bebe pt-3 text-[16px] font-semibold">
                 <dt class="text-hof">Total</dt>
