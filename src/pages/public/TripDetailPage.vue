@@ -57,7 +57,7 @@ const book = () => {
           <div class="mt-6">
             <h1 class="text-[28px]/[1.43] font-bold text-hof">{{ trip.title }}</h1>
             <p class="mt-1 text-[14px] text-foggy">
-              {{ trip.operator }} · {{ trip.duration }} · <Star class="inline h-3.5 w-3.5 fill-current text-rausch" /> {{ trip.rating }} ({{ trip.reviews }} ulasan)
+              {{ trip.operator }} · {{ trip.duration }} · <Star class="inline h-3.5 w-3.5 fill-current text-accent" /> {{ trip.rating }} ({{ trip.reviews }} ulasan)
             </p>
             <div class="mt-5 space-y-3 text-[14px]/[1.65] text-hof">
               <p>{{ trip.description }}</p>
@@ -69,7 +69,7 @@ const book = () => {
             <h2 class="text-[20px]/[1.2] font-semibold tracking-[-0.009em] text-hof">Yang termasuk dalam produk</h2>
             <ul class="mt-3 grid gap-2 sm:grid-cols-2">
               <li v-for="item in trip.includes" :key="item" class="flex items-center gap-2 text-[14px] text-hof">
-                <CheckCircle2 class="h-4 w-4 text-rausch" />{{ item }}
+                <CheckCircle2 class="h-4 w-4 text-accent" />{{ item }}
               </li>
             </ul>
           </div>

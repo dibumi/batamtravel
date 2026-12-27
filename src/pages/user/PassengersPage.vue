@@ -109,7 +109,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
               <label class="label" for="b">Tanggal lahir</label>
               <div class="relative"><CalendarDays class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foggy" /><input id="b" v-model="draft.birthDate" type="date" class="input !pl-10" /></div>
             </div>
-            <p v-if="error" class="text-[12px] font-medium text-rausch">{{ error }}</p>
+            <p v-if="error" class="text-[12px] font-medium text-accent">{{ error }}</p>
             <div class="flex justify-end gap-2 border-t border-bebe pt-4">
               <button class="btn btn-secondary" type="button" @click="formOpen = false">Batal</button>
               <button class="btn btn-primary" type="submit">

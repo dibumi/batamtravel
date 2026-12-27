@@ -204,7 +204,7 @@ const save = () => {
               </button>
               <button
                 type="button"
-                class="grid h-6 w-6 place-items-center rounded-full bg-white text-rausch shadow-subtle"
+                class="grid h-6 w-6 place-items-center rounded-full bg-white text-accent shadow-subtle"
                 aria-label="Hapus foto"
                 @click="removeImage(i)"
               >
@@ -225,7 +225,7 @@ const save = () => {
         <div class="relative"><ListChecks class="pointer-events-none absolute left-3 top-3 h-4 w-4 text-foggy" /><textarea id="tinc" v-model="includesText" rows="4" class="input !pl-10"></textarea></div>
       </div>
 
-      <p v-if="error" class="text-[12px] font-medium text-rausch">{{ error }}</p>
+      <p v-if="error" class="text-[12px] font-medium text-accent">{{ error }}</p>
 
       <div class="flex justify-end gap-2 border-t border-bebe pt-4">
         <RouterLink :to="{ name: 'admin-trips' }" class="btn btn-secondary">Batal</RouterLink>

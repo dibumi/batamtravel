@@ -77,7 +77,7 @@ const confirmDestroy = () => {
           <h2 class="text-[20px]/[1.2] font-semibold tracking-[-0.009em] text-hof">Yang termasuk dalam produk</h2>
           <ul class="mt-3 grid gap-2 sm:grid-cols-2">
             <li v-for="item in trip.includes" :key="item" class="flex items-center gap-2 text-[14px] text-hof">
-              <span class="h-1.5 w-1.5 rounded-full bg-rausch" />{{ item }}
+              <span class="h-1.5 w-1.5 rounded-full bg-accent" />{{ item }}
             </li>
           </ul>
         </section>

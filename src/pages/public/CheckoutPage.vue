@@ -120,7 +120,7 @@ const submit = () => {
             Saya menyetujui kebijakan pemesanan dan pembatalan Batam Travel.
           </label>
 
-          <p v-if="error" class="rounded-[8px] bg-faint px-4 py-3 text-[14px] font-medium text-rausch">{{ error }}</p>
+          <p v-if="error" class="rounded-[8px] bg-faint px-4 py-3 text-[14px] font-medium text-accent">{{ error }}</p>
         </div>
 
         <aside class="h-fit rounded-[12px] bg-white p-5 shadow-subtle lg:sticky lg:top-[104px]">

@@ -66,7 +66,7 @@ const search = () => {
           <div class="flex items-center pl-5 sm:pl-0">
             <button
               type="submit"
-              class="grid h-12 w-full place-items-center rounded-full bg-rausch text-white transition-colors hover:bg-rausch-600 sm:w-12"
+              class="grid h-12 w-full place-items-center rounded-full bg-accent text-white transition-colors hover:bg-accent-600 sm:w-12"
               aria-label="Cari perjalanan"
             >
               <Search class="h-5 w-5" />
