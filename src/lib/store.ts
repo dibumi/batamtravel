@@ -1,4 +1,4 @@
-import { reactive, toRaw } from 'vue'
+import { reactive, toRaw, watch } from 'vue'
 import {
   customers as seedCustomers,
   employees as seedEmployees,
@@ -17,18 +17,24 @@ import {
   type ProjectTask,
   type Trip,
 } from '../data/mock'
+import { nextOrderId } from './stats'
 
 export type Role = 'user' | 'admin'
 export type { Customer }
 
-// Derived from the order list so the dashboard never shows a stale hardcoded number.
-export const computeStats = (orders: Order[]) => ({
-  orders: orders.length,
-  revenue: orders
-    .filter((o) => o.status !== 'dibatalkan' && o.status !== 'kedaluwarsa')
-    .reduce((sum, o) => sum + o.total, 0),
-  pending: orders.filter((o) => o.status === 'menunggu-pembayaran').length,
-})
+const STORAGE_KEY = 'batamtravel-state-v1'
+const PERSIST_KEYS = [
+  'user',
+  'orders',
+  'passengers',
+  'trips',
+  'customers',
+  'paymentGateways',
+  'employees',
+  'projects',
+  'tasks',
+  'favorites',
+] as const
 
 interface State {
   user: { name: string; email: string; phone: string; role: Role } | null
@@ -54,7 +60,7 @@ interface State {
   favorites: string[]
 }
 
-const state = reactive<State>({
+const createSeedState = (): State => ({
   user: null,
   orders: structuredClone(initialOrders),
   passengers: structuredClone(initialPassengers),
@@ -69,6 +75,40 @@ const state = reactive<State>({
   lastOrderId: null,
   favorites: [],
 })
+
+const loadState = (): State => {
+  const fresh = createSeedState()
+  try {
+    if (typeof localStorage === 'undefined') return fresh
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return fresh
+    const saved = JSON.parse(raw) as Partial<State>
+    if (!Array.isArray(saved.orders) || !Array.isArray(saved.tasks) || !Array.isArray(saved.trips)) return fresh
+    for (const key of PERSIST_KEYS) {
+      if (saved[key] !== undefined) (fresh as unknown as Record<string, unknown>)[key] = saved[key]
+    }
+  } catch {
+    // data tersimpan rusak atau tidak bisa dibaca → mulai dari seed
+  }
+  return fresh
+}
+
+const state = reactive<State>(loadState())
+
+// Setiap perubahan state langsung ditulis agar data admin bertahan setelah reload.
+watch(
+  () => state,
+  () => {
+    try {
+      if (typeof localStorage === 'undefined') return
+      const data = Object.fromEntries(PERSIST_KEYS.map((key) => [key, state[key]]))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+    } catch {
+      // penyimpanan penuh/diblokir → demo tetap berjalan in-memory
+    }
+  },
+  { deep: true, flush: 'sync' },
+)
 
 export const useStore = () => {
   const login = (role: Role = 'user') => {
@@ -105,11 +145,17 @@ export const useStore = () => {
     state.passengers = state.passengers.filter((p) => p.id !== id)
   }
 
+  const syncCustomerOrders = () => {
+    state.customers.forEach((customer) => {
+      customer.orders = state.orders.filter((o) => o.customerId === customer.id).length
+    })
+  }
+
   const placeOrder = () => {
     if (!state.cart) return null
     const { trip, passengers, saveToAccount, customerName, customerEmail, customerPhone } = state.cart
     const order: Order = {
-      id: `BT-2026-${String(state.orders.length + 1).padStart(4, '0')}`,
+      id: nextOrderId(state.orders),
       tripId: trip.id,
       tripTitle: trip.title,
       type: trip.type,
@@ -127,6 +173,7 @@ export const useStore = () => {
     }
     state.orders.unshift(order)
     state.lastOrderId = order.id
+    syncCustomerOrders()
     if (saveToAccount) passengers.forEach((p) => !isOrderSaved(p) && upsertPassenger(p))
     return order
   }
@@ -147,6 +194,7 @@ export const useStore = () => {
 
   const removeOrder = (id: string) => {
     state.orders = state.orders.filter((o) => o.id !== id)
+    syncCustomerOrders()
   }
 
   const tripById = (id: string) => state.trips.find((t) => t.id === id)
@@ -159,6 +207,9 @@ export const useStore = () => {
 
   const removeTrip = (id: string) => {
     state.trips = state.trips.filter((t) => t.id !== id)
+    state.projects.forEach((p) => {
+      if (p.reference?.type === 'trip' && p.reference.id === id) p.reference = null
+    })
   }
 
   const upsertCustomer = (customer: Customer) => {
@@ -169,6 +220,10 @@ export const useStore = () => {
 
   const removeCustomer = (id: string) => {
     state.customers = state.customers.filter((c) => c.id !== id)
+    state.orders.forEach((o) => {
+      if (o.customerId === id) o.customerId = ''
+    })
+    syncCustomerOrders()
   }
 
   const upsertPaymentGateway = (gateway: PaymentGateway) => {
@@ -244,10 +299,22 @@ export const useStore = () => {
       : [...state.favorites, tripId]
   }
 
+  // Kembalikan semua data ke seed; sesi login admin yang sedang aktif dipertahankan.
+  const resetDemoData = () => {
+    const user = state.user
+    Object.assign(state, createSeedState(), { user })
+    try {
+      if (typeof localStorage !== 'undefined') localStorage.removeItem(STORAGE_KEY)
+    } catch {
+      // abaikan jika storage tidak tersedia
+    }
+  }
+
   return {
     state,
     login,
     logout,
+    resetDemoData,
     startBooking,
     placeOrder,
     orderById,

@@ -1,16 +1,21 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useStore } from '../lib/store'
 
 const router = useRouter()
+const route = useRoute()
 const { state, login } = useStore()
-const area = ref<'publik' | 'akun' | 'admin'>('publik')
-const isLoggedIn = computed(() => Boolean(state.user))
 
-const go = () => {
-  if (area.value === 'publik') return router.push({ name: 'home' })
-  if (area.value === 'akun') {
+const area = computed<'publik' | 'akun' | 'admin'>(() => {
+  if (route.path.startsWith('/admin')) return 'admin'
+  if (route.path.startsWith('/account')) return 'akun'
+  return 'publik'
+})
+
+const go = (option: 'publik' | 'akun' | 'admin') => {
+  if (option === 'publik') return router.push({ name: 'home' })
+  if (option === 'akun') {
     if (!state.user) login('user')
     return router.push({ name: 'account-home' })
   }
@@ -30,14 +35,12 @@ const go = () => {
           type="button"
           class="rounded-full px-3 py-1 text-[12px] font-medium capitalize transition-colors"
           :class="area === option ? 'bg-white text-hof' : 'text-grey-500 hover:text-white'"
-          @click="area = option"
+          :aria-current="area === option ? 'page' : undefined"
+          @click="go(option)"
         >
           {{ option }}
         </button>
       </div>
-      <button class="rounded-full bg-accent px-3 py-1 text-[12px] font-semibold text-white hover:bg-accent-600" type="button" @click="go">
-        {{ area === 'publik' ? 'Buka' : area === 'akun' ? (isLoggedIn ? 'Buka akun' : 'Masuk & buka') : 'Buka admin demo' }}
-      </button>
     </div>
   </div>
 </template>

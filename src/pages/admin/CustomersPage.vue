@@ -48,7 +48,7 @@ const deleteCustomer = () => {
             <td class="font-medium text-hof">{{ c.id }}</td>
             <td>{{ c.name }}</td>
             <td class="text-foggy">{{ c.email }}</td>
-            <td>{{ c.orders }}</td>
+            <td>{{ state.orders.filter((o) => o.customerId === c.id).length }}</td>
             <td class="text-foggy">{{ formatDate(c.joined) }}</td>
             <td>
               <div class="flex gap-1">

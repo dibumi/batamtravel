@@ -45,7 +45,7 @@ const save = () => {
     ...draft.value,
     id: draft.value.id || `CST-${Date.now()}`,
     ...(existing.value?.password ? { password: existing.value.password } : {}),
-    orders: Number(draft.value.orders) || 0,
+    orders: customerOrders.value.length,
   })
   router.push({ name: 'admin-customers' })
 }
@@ -116,7 +116,7 @@ const savePassword = () => {
       <div class="grid gap-3 sm:grid-cols-2">
         <div>
           <label class="label" for="corders">Jumlah pesanan</label>
-          <div class="relative"><Users class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foggy" /><input id="corders" v-model.number="draft.orders" type="number" min="0" class="input !pl-10" /></div>
+          <div class="relative"><Users class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foggy" /><input id="corders" :value="customerOrders.length" type="number" class="input !pl-10" readonly /></div>
         </div>
         <div>
           <label class="label" for="cjoined">Terdaftar</label>

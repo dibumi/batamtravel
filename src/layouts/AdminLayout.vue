@@ -11,10 +11,12 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  RotateCcw,
   Ticket,
   Users,
   X,
 } from 'lucide-vue-next'
+import ConfirmModal from '../components/ConfirmModal.vue'
 import { useStore } from '../lib/store'
 
 const links = [
@@ -48,12 +50,13 @@ const pageTitles: Record<string, string> = {
   'admin-employee': 'Detail karyawan',
 }
 
-const { state, logout } = useStore()
+const { state, logout, resetDemoData } = useStore()
 const route = useRoute()
 const router = useRouter()
 
 const drawerOpen = ref(false)
 const userOpen = ref(false)
+const resetOpen = ref(false)
 const userRoot = ref<HTMLElement | null>(null)
 
 const pageTitle = computed(() => pageTitles[String(route.name ?? '')] ?? 'Admin')
@@ -83,6 +86,12 @@ const onLogout = () => {
   router.push({ name: 'home' })
 }
 
+const onResetDemo = () => {
+  resetDemoData()
+  resetOpen.value = false
+  userOpen.value = false
+}
+
 const closeUserMenu = (event: MouseEvent) => {
   if (userRoot.value && !userRoot.value.contains(event.target as Node)) userOpen.value = false
 }
@@ -103,6 +112,14 @@ onUnmounted(() => {
 
 <template>
   <div class="flex min-h-screen bg-faint">
+    <ConfirmModal
+      :open="resetOpen"
+      title="Reset data demo?"
+      message="Semua perubahan data demo (pesanan, trip, pelanggan, project, task, karyawan) akan dikembalikan ke data awal."
+      confirm-label="Reset"
+      @cancel="resetOpen = false"
+      @confirm="onResetDemo"
+    />
     <div v-if="drawerOpen" class="fixed inset-0 z-40 bg-hof/40 lg:hidden" @click="drawerOpen = false" />
 
     <!-- Sidebar: drawer di mobile, kolom tetap di desktop -->
@@ -211,6 +228,15 @@ onUnmounted(() => {
               Ke situs publik
             </RouterLink>
             <div class="mt-1 border-t border-bebe pt-1">
+              <button
+                type="button"
+                class="flex w-full items-center gap-2.5 px-4 py-2 text-left text-[14px] text-hof hover:bg-faint"
+                role="menuitem"
+                @click="userOpen = false; resetOpen = true"
+              >
+                <RotateCcw class="h-4 w-4 text-foggy" />
+                Reset data demo
+              </button>
               <button
                 type="button"
                 class="flex w-full items-center gap-2.5 px-4 py-2 text-left text-[14px] text-hof hover:bg-faint"

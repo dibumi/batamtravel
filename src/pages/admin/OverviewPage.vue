@@ -4,11 +4,14 @@ import StatusBadge from '../../components/StatusBadge.vue'
 import WorkBadge from '../../components/WorkBadge.vue'
 import type { OrderStatus, TripType } from '../../data/mock'
 import { formatDate, rupiah } from '../../lib/format'
-import { computeStats, useStore } from '../../lib/store'
-import { ArrowRight, BarChart3, CalendarClock, ClipboardList, ListChecks, Package, Users, Wallet, Clock3 } from 'lucide-vue-next'
+import { computeRevenueTrend, computeStats, isOverdue, localDate } from '../../lib/stats'
+import { useStore } from '../../lib/store'
+import { AlertTriangle, ArrowRight, BarChart3, CalendarClock, ClipboardList, ListChecks, Package, Users, Wallet, Clock3 } from 'lucide-vue-next'
 
 const { state } = useStore()
 const stats = computed(() => computeStats(state.orders))
+const trend = computed(() => computeRevenueTrend(state.orders))
+const today = localDate()
 
 const statusOrder: OrderStatus[] = [
   'menunggu-pembayaran',
@@ -52,16 +55,19 @@ const activeProjects = computed(() =>
     }),
 )
 
+const overdueCount = computed(() => state.tasks.filter((t) => isOverdue(t.dueDate, t.status === 'selesai', today)).length)
+
 const upcomingTasks = computed(() =>
   state.tasks
     .filter((t) => t.status !== 'selesai' && t.dueDate)
-    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
-    .slice(0, 5)
     .map((t) => ({
       ...t,
+      overdue: isOverdue(t.dueDate, false, today),
       projectName: state.projects.find((p) => p.id === t.projectId)?.name ?? t.projectId,
       assigneeName: state.employees.find((e) => e.id === t.assigneeId)?.name ?? 'Belum ditugaskan',
-    })),
+    }))
+    .sort((a, b) => Number(a.overdue) - Number(b.overdue) || a.dueDate.localeCompare(b.dueDate))
+    .slice(0, 5),
 )
 </script>
 
@@ -85,6 +91,12 @@ const upcomingTasks = computed(() =>
       <div class="rounded-[12px] bg-white p-4">
         <p class="flex items-center gap-1.5 text-[12px] font-medium text-foggy"><Wallet class="h-3.5 w-3.5" />Pendapatan</p>
         <p class="mt-1 text-[22px]/[1.18] font-medium tracking-[-0.02em] text-hof">{{ rupiah(stats.revenue) }}</p>
+        <p class="mt-1.5 text-[12px] text-foggy">7 hari {{ rupiah(trend.last7) }} · 30 hari {{ rupiah(trend.last30) }}</p>
+        <p v-if="trend.change30 !== null" class="mt-0.5 text-[12px] text-foggy">
+          30 hari
+          <span class="font-medium text-hof">{{ trend.change30 >= 0 ? 'naik' : 'turun' }} {{ Math.abs(trend.change30) }}%</span>
+          vs 30 hari sebelumnya
+        </p>
       </div>
       <div class="rounded-[12px] bg-white p-4">
         <p class="flex items-center gap-1.5 text-[12px] font-medium text-foggy"><Users class="h-3.5 w-3.5" />Pelanggan</p>
@@ -152,7 +164,7 @@ const upcomingTasks = computed(() =>
       <div class="overflow-x-auto">
         <table class="table-base min-w-[640px]">
           <thead>
-            <tr><th>ID</th><th>Produk</th><th>Pelanggan</th><th>Tanggal</th><th>Total</th><th>Status</th></tr>
+            <tr><th>ID</th><th>Produk</th><th>Pelanggan</th><th>Tanggal pesan</th><th>Total</th><th>Status</th></tr>
           </thead>
           <tbody>
             <tr v-for="order in state.orders.slice(0, 8)" :key="order.id">
@@ -201,6 +213,7 @@ const upcomingTasks = computed(() =>
         <div class="flex items-center gap-2 border-b border-bebe px-4 py-3">
           <CalendarClock class="h-4 w-4 text-foggy" />
           <h2 class="text-[20px]/[1.2] font-semibold tracking-[-0.009em] text-hof">Task terdekat tenggat</h2>
+          <span v-if="overdueCount" class="badge ml-auto"><AlertTriangle class="h-3.5 w-3.5 text-accent" />{{ overdueCount }} terlambat</span>
         </div>
         <ul class="divide-y divide-bebe px-4">
           <li v-for="t in upcomingTasks" :key="t.id" class="py-3">
@@ -213,7 +226,10 @@ const upcomingTasks = computed(() =>
                 </p>
               </div>
               <div class="flex shrink-0 flex-col items-end gap-1">
-                <WorkBadge :status="t.status" />
+                <div class="flex flex-wrap items-center justify-end gap-1.5">
+                  <span v-if="t.overdue" class="badge"><AlertTriangle class="h-3.5 w-3.5 text-accent" />Terlambat</span>
+                  <WorkBadge :status="t.status" />
+                </div>
                 <span class="text-[12px] text-foggy">{{ formatDate(t.dueDate) }}</span>
               </div>
             </div>

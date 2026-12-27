@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import StatusBadge from '../../components/StatusBadge.vue'
 import ConfirmModal from '../../components/ConfirmModal.vue'
 import type { OrderStatus } from '../../data/mock'
@@ -11,6 +11,8 @@ const { state, removeOrder } = useStore()
 const search = ref('')
 const status = ref<'semua' | OrderStatus>('semua')
 const pendingDelete = ref<string | null>(null)
+const PAGE_SIZE = 15
+const page = ref(1)
 
 const statusOptions: { value: OrderStatus; label: string }[] = [
   { value: 'menunggu-pembayaran', label: 'Menunggu pembayaran' },
@@ -22,13 +24,25 @@ const statusOptions: { value: OrderStatus; label: string }[] = [
 ]
 
 const filtered = computed(() =>
-  state.orders.filter((o) => {
-    const matchStatus = status.value === 'semua' || o.status === status.value
-    const q = search.value.toLowerCase()
-    const matchSearch = !q || o.id.toLowerCase().includes(q) || o.tripTitle.toLowerCase().includes(q)
-    return matchStatus && matchSearch
-  }),
+  state.orders
+    .filter((o) => {
+      const matchStatus = status.value === 'semua' || o.status === status.value
+      const q = search.value.toLowerCase()
+      const matchSearch = !q || o.id.toLowerCase().includes(q) || o.tripTitle.toLowerCase().includes(q)
+      return matchStatus && matchSearch
+    })
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
 )
+
+const totalPages = computed(() => Math.max(1, Math.ceil(filtered.value.length / PAGE_SIZE)))
+const paged = computed(() => filtered.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+
+watch([search, status], () => {
+  page.value = 1
+})
+watch(totalPages, (total) => {
+  if (page.value > total) page.value = total
+})
 
 const confirmDelete = (id: string) => (pendingDelete.value = id)
 const deleteOrder = () => {
@@ -56,10 +70,10 @@ const deleteOrder = () => {
     <section class="overflow-x-auto rounded-[12px] bg-white">
       <table class="table-base table-pinned-last min-w-[820px]">
         <thead>
-          <tr><th>ID</th><th>Produk</th><th>Rute</th><th>Tanggal</th><th>Total</th><th>Status</th><th>Aksi</th></tr>
+          <tr><th>ID</th><th>Produk</th><th>Rute</th><th>Keberangkatan</th><th>Total</th><th>Status</th><th>Aksi</th></tr>
         </thead>
         <tbody>
-          <tr v-for="order in filtered" :key="order.id">
+          <tr v-for="order in paged" :key="order.id">
             <td class="font-medium text-hof">{{ order.id }}</td>
             <td>{{ order.tripTitle }}</td>
             <td class="text-foggy">{{ order.route }}</td>
@@ -82,6 +96,16 @@ const deleteOrder = () => {
       <p v-if="!filtered.length" class="flex items-center justify-center gap-2 px-4 py-8 text-[14px] text-foggy">
         <SearchX class="h-4 w-4" /> Tidak ada pesanan yang cocok.
       </p>
+      <div v-else class="flex flex-wrap items-center justify-between gap-3 border-t border-bebe px-4 py-3">
+        <p class="text-[12px] text-foggy">
+          Menampilkan {{ (page - 1) * PAGE_SIZE + 1 }}–{{ Math.min(page * PAGE_SIZE, filtered.length) }} dari {{ filtered.length }} pesanan
+        </p>
+        <div class="flex items-center gap-2">
+          <button class="btn btn-secondary btn-sm" type="button" :disabled="page === 1" @click="page--">Sebelumnya</button>
+          <span class="text-[12px] text-foggy">Halaman {{ page }} dari {{ totalPages }}</span>
+          <button class="btn btn-secondary btn-sm" type="button" :disabled="page === totalPages" @click="page++">Berikutnya</button>
+        </div>
+      </div>
     </section>
   </div>
 </template>

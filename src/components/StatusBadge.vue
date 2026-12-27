@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CheckCircle2, CircleDollarSign, CircleSlash, Clock } from 'lucide-vue-next'
+import { Ban, CheckCircle2, CircleDollarSign, Clock, TimerOff } from 'lucide-vue-next'
 import type { OrderStatus } from '../data/mock'
 
 defineProps<{ status: OrderStatus }>()
@@ -18,8 +18,8 @@ const icons = {
   dibayar: CircleDollarSign,
   dikonfirmasi: CheckCircle2,
   selesai: CheckCircle2,
-  dibatalkan: CircleSlash,
-  kedaluwarsa: CircleSlash,
+  dibatalkan: Ban,
+  kedaluwarsa: TimerOff,
 }
 </script>
 
